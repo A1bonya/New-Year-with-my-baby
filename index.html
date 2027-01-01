@@ -177,60 +177,6 @@
       align-items: center;
     }
 
-    .vinyl-box {
-      display: none;
-      align-items: center;
-      gap: 14px;
-      margin-bottom: 14px;
-      padding: 12px 18px;
-      border-radius: 16px;
-      background: rgba(255, 255, 255, 0.12);
-      border: 1px solid rgba(255, 255, 255, 0.24);
-      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.28);
-    }
-
-    .vinyl-box.visible {
-      display: flex;
-    }
-
-    .vinyl-disc {
-      width: 60px;
-      height: 60px;
-      border-radius: 50%;
-      background:
-        radial-gradient(circle at center, var(--paper-color) 0 18%, #111 19% 21%, transparent 22%),
-        repeating-radial-gradient(circle at center, #181818 0 2px, #2d2d2d 3px 5px);
-      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45);
-      flex-shrink: 0;
-    }
-
-    .vinyl-disc.playing {
-      animation: spinVinyl 3.2s linear infinite;
-    }
-
-    @keyframes spinVinyl {
-      from { transform: rotate(0deg); }
-      to { transform: rotate(360deg); }
-    }
-
-    .vinyl-title {
-      font-size: 0.9rem;
-      font-weight: 600;
-      margin-bottom: 6px;
-    }
-
-    .vinyl-btn {
-      padding: 5px 14px;
-      border-radius: 999px;
-      border: 1px solid rgba(255, 255, 255, 0.28);
-      background: var(--paper-color);
-      color: var(--ink-color);
-      font-family: inherit;
-      font-size: 0.78rem;
-      font-weight: 600;
-      cursor: pointer;
-    }
-
     .envelope-wrapper {
       position: relative;
       width: min(92vw, 440px);
@@ -494,7 +440,111 @@
       font-family: "Marck Script", cursive;
       font-size: 1.6rem;
       text-align: right;
-      margin-bottom: 24px;
+      margin-bottom: 18px;
+    }
+
+    .modal-vinyl {
+      display: none;
+      margin: 12px 0 22px;
+      padding: 20px 18px;
+      border-radius: 16px;
+      background: #141418;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      text-align: center;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.25);
+    }
+
+    .modal-vinyl.visible {
+      display: block;
+    }
+
+    .modal-vinyl__title {
+      color: #ff4d79;
+      font-weight: 600;
+      font-size: 1rem;
+      margin-bottom: 4px;
+    }
+
+    .modal-vinyl__sub {
+      color: #b8b8c4;
+      font-size: 0.82rem;
+      margin-bottom: 14px;
+    }
+
+    .vinyl-btn-center {
+      position: relative;
+      width: 116px;
+      height: 116px;
+      border: none;
+      background: transparent;
+      cursor: pointer;
+      display: inline-grid;
+      place-items: center;
+    }
+
+    .vinyl-ring {
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      background: radial-gradient(
+        circle,
+        #0b0b0d 34%,
+        #1e1e24 36%,
+        #09090b 68%,
+        #26262e 70%,
+        #0b0b0d 100%
+      );
+      box-shadow: inset 0 0 16px rgba(255, 77, 121, 0.28), 0 8px 20px rgba(0, 0, 0, 0.55);
+    }
+
+    .vinyl-ring.playing {
+      animation: vinylSpin 7s linear infinite;
+    }
+
+    .vinyl-center {
+      position: relative;
+      z-index: 2;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: #c81e4b;
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-size: 1rem;
+      box-shadow: 0 0 0 4px rgba(255, 255, 255, 0.88);
+    }
+
+    .modal-vinyl__actions {
+      margin-top: 12px;
+      display: flex;
+      gap: 10px;
+      justify-content: center;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .modal-vinyl__link {
+      display: inline-block;
+      padding: 7px 14px;
+      border-radius: 999px;
+      background: rgba(255, 77, 121, 0.18);
+      border: 1px solid rgba(255, 77, 121, 0.45);
+      color: #ff8aa8;
+      text-decoration: none;
+      font-size: 0.82rem;
+      font-weight: 500;
+    }
+
+    .modal-vinyl__status {
+      margin-top: 8px;
+      font-size: 0.78rem;
+      color: #9b9ba8;
+      min-height: 18px;
+    }
+
+    @keyframes vinylSpin {
+      to { transform: rotate(360deg); }
     }
 
     .modal-footer {
@@ -554,14 +604,6 @@
   <nav class="months-nav" id="monthsNav"></nav>
 
   <main class="stage">
-    <div class="vinyl-box" id="vinylBox">
-      <div class="vinyl-disc" id="vinylDisc"></div>
-      <div>
-        <div class="vinyl-title" id="trackTitle"></div>
-        <button class="vinyl-btn" id="toggleAudioBtn" type="button">▶ Включить пластинку</button>
-      </div>
-    </div>
-
     <div class="locked-notice" id="lockedNotice"></div>
 
     <div class="envelope-wrapper" id="envelopeWrapper" title="Нажми, чтобы открыть конверт">
@@ -596,6 +638,26 @@
       <div class="modal-body" id="modalBody"></div>
       <a class="modal-link" id="modalLink" href="#" target="_blank" rel="noopener noreferrer" style="display: none;">Открыть сюрприз →</a>
       <div class="modal-signature" id="modalSignature">Твой ♥</div>
+
+      <section class="modal-vinyl" id="modalVinyl">
+        <div class="modal-vinyl__title" id="modalTrackTitle">Eminem — Lose Yourself</div>
+        <div class="modal-vinyl__sub" id="modalTrackSub">Настрой на 22 января</div>
+        <button class="vinyl-btn-center" id="modalVinylBtn" type="button" aria-label="Крутить пластинку">
+          <span class="vinyl-ring" id="modalVinylRing"></span>
+          <span class="vinyl-center" id="modalVinylIcon">▶</span>
+        </button>
+        <div class="modal-vinyl__actions">
+          <a
+            class="modal-vinyl__link"
+            id="modalTrackUrl"
+            href="https://open.spotify.com/search/Eminem%20Lose%20Yourself"
+            target="_blank"
+            rel="noopener noreferrer"
+          >Открыть трек →</a>
+        </div>
+        <div class="modal-vinyl__status" id="modalVinylStatus"></div>
+      </section>
+
       <div class="modal-footer">
         <button class="modal-nav-btn" id="modalPrevBtn">← Предыдущий</button>
         <button class="modal-nav-btn primary" id="modalNextBtn">Следующий месяц →</button>
@@ -626,7 +688,12 @@
           "СОЛНЫШКОООО, НЕ СОМНЕВАЙСЯ НИКОГДА В СЕБЕ, ВЕДЬ ТЫ НЕ ВИДИШЬ СЕБЯ МОИМИ ГЛАЗАМИ!!! Ты очень умная, красивая, милая, старательная девушка, просто стоит тебе посмотреть на Гакомоню через мои глаза и ты все поймееееешь!!! Я хочу чтобы вся твоя семья (я ее часть) гордииилась тобой, жаным♥"
         ],
         signature: "Твой Айбоня ♥", linkText: "", linkUrl: "",
-        trackTitle: "Eminem — Lose Yourself", audioSrc: "lose-yourself.mp3"
+        vinyl: {
+          title: "Eminem — Lose Yourself",
+          sub: "Настрой на 22 января",
+          trackUrl: "https://open.spotify.com/search/Eminem%20Lose%20Yourself",
+          linkLabel: "Открыть трек →"
+        }
       },
       {
         month: "Февраль", short: "Фев", year: 2027, season: "winter", seal: "♥",
@@ -722,6 +789,7 @@
 
     let currentIndex = 0;
     let isOpen = false;
+    let isVinylSpinning = false;
 
     const monthsNav = document.getElementById("monthsNav");
     const seasonBadge = document.getElementById("seasonBadge");
@@ -735,12 +803,6 @@
     const prevBtn = document.getElementById("prevBtn");
     const nextBtn = document.getElementById("nextBtn");
 
-    const vinylBox = document.getElementById("vinylBox");
-    const vinylDisc = document.getElementById("vinylDisc");
-    const trackTitle = document.getElementById("trackTitle");
-    const toggleAudioBtn = document.getElementById("toggleAudioBtn");
-    const audioPlayer = new Audio();
-
     const modalBackdrop = document.getElementById("modalBackdrop");
     const closeModal = document.getElementById("closeModal");
     const modalMonth = document.getElementById("modalMonth");
@@ -750,6 +812,49 @@
     const modalSignature = document.getElementById("modalSignature");
     const modalPrevBtn = document.getElementById("modalPrevBtn");
     const modalNextBtn = document.getElementById("modalNextBtn");
+
+    const modalVinyl = document.getElementById("modalVinyl");
+    const modalTrackTitle = document.getElementById("modalTrackTitle");
+    const modalTrackSub = document.getElementById("modalTrackSub");
+    const modalVinylBtn = document.getElementById("modalVinylBtn");
+    const modalVinylRing = document.getElementById("modalVinylRing");
+    const modalVinylIcon = document.getElementById("modalVinylIcon");
+    const modalTrackUrl = document.getElementById("modalTrackUrl");
+    const modalVinylStatus = document.getElementById("modalVinylStatus");
+
+    function resetVinyl() {
+      isVinylSpinning = false;
+      modalVinylRing.classList.remove("playing");
+      modalVinylIcon.textContent = "▶";
+      modalVinylStatus.textContent = "";
+    }
+
+    function syncModalVinyl(letter) {
+      resetVinyl();
+      if (letter.vinyl) {
+        modalTrackTitle.textContent = letter.vinyl.title || "Трек месяца";
+        modalTrackSub.textContent = letter.vinyl.sub || "Пластинка месяца";
+        if (letter.vinyl.trackUrl) {
+          modalTrackUrl.href = letter.vinyl.trackUrl;
+          modalTrackUrl.textContent = letter.vinyl.linkLabel || "Открыть трек →";
+          modalTrackUrl.style.display = "inline-block";
+        } else {
+          modalTrackUrl.style.display = "none";
+        }
+        modalVinyl.classList.add("visible");
+      } else {
+        modalVinyl.classList.remove("visible");
+      }
+    }
+
+    modalVinylBtn.addEventListener("click", () => {
+      isVinylSpinning = !isVinylSpinning;
+      modalVinylRing.classList.toggle("playing", isVinylSpinning);
+      modalVinylIcon.textContent = isVinylSpinning ? "❚❚" : "▶";
+      modalVinylStatus.textContent = isVinylSpinning
+        ? "Пластинка крутится — нажми «Открыть трек →», чтобы послушать"
+        : "";
+    });
 
     function isMonthLocked(index) {
       if (!ENABLE_DATE_LOCK) return false;
@@ -761,41 +866,6 @@
     function applySeason(season) {
       document.body.className = season;
     }
-
-    function stopAudio() {
-      audioPlayer.pause();
-      audioPlayer.currentTime = 0;
-      vinylDisc.classList.remove("playing");
-      toggleAudioBtn.textContent = "▶ Включить пластинку";
-    }
-
-    function syncVinyl(letter) {
-      stopAudio();
-      if (letter.audioSrc) {
-        audioPlayer.src = letter.audioSrc;
-        trackTitle.textContent = letter.trackTitle || "Трек месяца";
-        vinylBox.classList.add("visible");
-      } else {
-        vinylBox.classList.remove("visible");
-      }
-    }
-
-    toggleAudioBtn.addEventListener("click", async () => {
-      if (!audioPlayer.src) return;
-      if (audioPlayer.paused) {
-        try {
-          await audioPlayer.play();
-          vinylDisc.classList.add("playing");
-          toggleAudioBtn.textContent = "⏸ Пауза";
-        } catch (err) {
-          toggleAudioBtn.textContent = "Нет lose-yourself.mp3";
-        }
-      } else {
-        stopAudio();
-      }
-    });
-
-    audioPlayer.addEventListener("ended", stopAudio);
 
     function renderNav() {
       monthsNav.innerHTML = "";
@@ -818,7 +888,6 @@
       const locked = isMonthLocked(currentIndex);
 
       applySeason(letter.season);
-      syncVinyl(letter);
       seasonBadge.textContent = seasonLabels[letter.season] + " · " + letter.month + " " + letter.year;
       waxSeal.textContent = letter.seal;
       previewGreeting.textContent = letter.greeting;
@@ -859,12 +928,15 @@
         modalLink.style.display = "none";
       }
 
+      syncModalVinyl(letter);
+
       modalPrevBtn.disabled = currentIndex === 0;
       modalNextBtn.disabled = currentIndex === letters.length - 1;
       modalBackdrop.classList.add("active");
     }
 
     function closeModalWindow() {
+      resetVinyl();
       modalBackdrop.classList.remove("active");
     }
 
