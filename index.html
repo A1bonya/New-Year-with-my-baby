@@ -303,7 +303,7 @@
       {
         month: "Январь", short: "Янв", year: 2027, season: "winter", seal: "❄",
         greeting: "Моя любимая,",
-        body: "С Новым 2027 годом! Спасибо тебе за 2026-й — за то, что мы познакомились, и ты стала самой лучшей его частью.\n\nПусть это будет твоим первым из двенадцати писем. Обещаю в этом году быть рядом в твоих целях, радостях и даже самых загруженных днях.",
+        body: "С Новым 2027 годом! Спасибо тебе за 2026-й — за то, что мы познакомились, и ты стала самой лучшей его частью.Пусть это будет твоим первым из двенадцати писем. Обещаю в этом году быть рядом в твоих целях, радостях и даже самых загруженных днях.",
         signature: "Твой ♥", linkText: "", linkUrl: ""
       },
       {
@@ -495,4 +495,25 @@
     modalBackdrop.addEventListener("click", (e) => { if (e.target === modalBackdrop) closeModalWindow(); });
 
     prevBtn.addEventListener("click", () => { if (currentIndex > 0) selectMonth(currentIndex - 1); });
-    nextBtn.addEventListener("click", () => { if (currentIndex < letters.length - 1) selectMonth(currentIndex +
+    nextBtn.addEventListener("click", () => { if (currentIndex < letters.length - 1) selectMonth(currentIndex + 1); });
+
+    modalPrevBtn.addEventListener("click", () => {
+      if (currentIndex > 0) {
+        selectMonth(currentIndex - 1);
+        if (!isMonthLocked(currentIndex)) openModal();
+        else closeModalWindow();
+      }
+    });
+
+    modalNextBtn.addEventListener("click", () => {
+      if (currentIndex < letters.length - 1) {
+        selectMonth(currentIndex + 1);
+        if (!isMonthLocked(currentIndex)) openModal();
+        else closeModalWindow();
+      }
+    });
+
+    selectMonth(0);
+  </script>
+</body>
+</html>
