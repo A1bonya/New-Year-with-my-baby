@@ -177,6 +177,60 @@
       align-items: center;
     }
 
+    .vinyl-box {
+      display: none;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 14px;
+      padding: 12px 18px;
+      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.28);
+    }
+
+    .vinyl-box.visible {
+      display: flex;
+    }
+
+    .vinyl-disc {
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      background:
+        radial-gradient(circle at center, var(--paper-color) 0 18%, #111 19% 21%, transparent 22%),
+        repeating-radial-gradient(circle at center, #181818 0 2px, #2d2d2d 3px 5px);
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45);
+      flex-shrink: 0;
+    }
+
+    .vinyl-disc.playing {
+      animation: spinVinyl 3.2s linear infinite;
+    }
+
+    @keyframes spinVinyl {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    .vinyl-title {
+      font-size: 0.9rem;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+
+    .vinyl-btn {
+      padding: 5px 14px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      background: var(--paper-color);
+      color: var(--ink-color);
+      font-family: inherit;
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
     .envelope-wrapper {
       position: relative;
       width: min(92vw, 440px);
@@ -500,6 +554,14 @@
   <nav class="months-nav" id="monthsNav"></nav>
 
   <main class="stage">
+    <div class="vinyl-box" id="vinylBox">
+      <div class="vinyl-disc" id="vinylDisc"></div>
+      <div>
+        <div class="vinyl-title" id="trackTitle"></div>
+        <button class="vinyl-btn" id="toggleAudioBtn" type="button">▶ Включить пластинку</button>
+      </div>
+    </div>
+
     <div class="locked-notice" id="lockedNotice"></div>
 
     <div class="envelope-wrapper" id="envelopeWrapper" title="Нажми, чтобы открыть конверт">
@@ -563,7 +625,8 @@
           "Котенок, в этот январский ЕНТ ты получишь как минимум 120 из 140, я в тебя верю как никто другой. Я всегда рядом и буду поддерживать тебя, помогать тебе, лишь бы тебе было лучше!",
           "СОЛНЫШКОООО, НЕ СОМНЕВАЙСЯ НИКОГДА В СЕБЕ, ВЕДЬ ТЫ НЕ ВИДИШЬ СЕБЯ МОИМИ ГЛАЗАМИ!!! Ты очень умная, красивая, милая, старательная девушка, просто стоит тебе посмотреть на Гакомоню через мои глаза и ты все поймееееешь!!! Я хочу чтобы вся твоя семья (я ее часть) гордииилась тобой, жаным♥"
         ],
-        signature: "Твой Айбоня ♥", linkText: "", linkUrl: ""
+        signature: "Твой Айбоня ♥", linkText: "", linkUrl: "",
+        trackTitle: "Eminem — Lose Yourself", audioSrc: "lose-yourself.mp3"
       },
       {
         month: "Февраль", short: "Фев", year: 2027, season: "winter", seal: "♥",
@@ -672,6 +735,12 @@
     const prevBtn = document.getElementById("prevBtn");
     const nextBtn = document.getElementById("nextBtn");
 
+    const vinylBox = document.getElementById("vinylBox");
+    const vinylDisc = document.getElementById("vinylDisc");
+    const trackTitle = document.getElementById("trackTitle");
+    const toggleAudioBtn = document.getElementById("toggleAudioBtn");
+    const audioPlayer = new Audio();
+
     const modalBackdrop = document.getElementById("modalBackdrop");
     const closeModal = document.getElementById("closeModal");
     const modalMonth = document.getElementById("modalMonth");
@@ -692,6 +761,41 @@
     function applySeason(season) {
       document.body.className = season;
     }
+
+    function stopAudio() {
+      audioPlayer.pause();
+      audioPlayer.currentTime = 0;
+      vinylDisc.classList.remove("playing");
+      toggleAudioBtn.textContent = "▶ Включить пластинку";
+    }
+
+    function syncVinyl(letter) {
+      stopAudio();
+      if (letter.audioSrc) {
+        audioPlayer.src = letter.audioSrc;
+        trackTitle.textContent = letter.trackTitle || "Трек месяца";
+        vinylBox.classList.add("visible");
+      } else {
+        vinylBox.classList.remove("visible");
+      }
+    }
+
+    toggleAudioBtn.addEventListener("click", async () => {
+      if (!audioPlayer.src) return;
+      if (audioPlayer.paused) {
+        try {
+          await audioPlayer.play();
+          vinylDisc.classList.add("playing");
+          toggleAudioBtn.textContent = "⏸ Пауза";
+        } catch (err) {
+          toggleAudioBtn.textContent = "Нет lose-yourself.mp3";
+        }
+      } else {
+        stopAudio();
+      }
+    });
+
+    audioPlayer.addEventListener("ended", stopAudio);
 
     function renderNav() {
       monthsNav.innerHTML = "";
@@ -714,6 +818,7 @@
       const locked = isMonthLocked(currentIndex);
 
       applySeason(letter.season);
+      syncVinyl(letter);
       seasonBadge.textContent = seasonLabels[letter.season] + " · " + letter.month + " " + letter.year;
       waxSeal.textContent = letter.seal;
       previewGreeting.textContent = letter.greeting;
