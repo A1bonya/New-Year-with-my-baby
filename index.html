@@ -1,23 +1,806 @@
-<script>
-  const seasons = [
-    ["Янв", "winter"], ["Фев", "winter"], ["Мар", "spring"], ["Апр", "spring"],
-    ["Май", "spring"], ["Июн", "summer"], ["Июл", "summer"], ["Авг", "summer"],
-    ["Сен", "autumn"], ["Окт", "autumn"], ["Ноя", "autumn"], ["Дек", "winter"]
-  ];
-  let idx = 0;
-  const nav = document.getElementById("monthsNav");
-  const badge = document.getElementById("seasonBadge");
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>12 писем для тебя — 2027</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400&family=Montserrat:wght@300;400;500;600&family=Marck+Script&display=swap"
+    rel="stylesheet"
+  />
+  <style>
+    :root {
+      --bg-color: #0d1b2a;
+      --bg-accent: #1b263b;
+      --env-color: #1e3a5f;
+      --env-flap: #2a4f7c;
+      --env-dark: #142842;
+      --seal-color: #0f2540;
+      --seal-highlight: #416d9e;
+      --paper-color: #f2f7fc;
+      --ink-color: #152940;
+      --muted-ink: #4a688a;
+      --accent-text: #e0edfa;
+      --btn-bg: rgba(255, 255, 255, 0.14);
+      --btn-hover: rgba(255, 255, 255, 0.25);
+    }
 
-  function render() {
-    document.body.className = seasons[idx][1];
-    badge.textContent = seasons[idx][0] + " · " + seasons[idx][1];
-    nav.innerHTML = seasons.map(([m], i) =>
-      `<button class="month-btn ${i === idx ? "active" : ""}" onclick="go(${i})">${m}</button>`
-    ).join("");
-  }
-  window.go = (i) => { idx = i; render(); };
-  document.getElementById("prevBtn").onclick = () => { if (idx > 0) { idx--; render(); } };
-  document.getElementById("nextBtn").onclick = () => { if (idx < 11) { idx++; render(); } };
-  document.getElementById("envelopeWrapper").onclick = (e) => e.currentTarget.classList.toggle("open");
-  render();
-</script>
+    body.winter {
+      --bg-color: #0d1b2a;
+      --bg-accent: #1b263b;
+      --env-color: #1e3a5f;
+      --env-flap: #2a4f7c;
+      --env-dark: #142842;
+      --seal-color: #0f2540;
+      --seal-highlight: #416d9e;
+      --paper-color: #f2f7fc;
+      --ink-color: #152940;
+      --muted-ink: #4a688a;
+      --accent-text: #e0edfa;
+    }
+
+    body.spring {
+      --bg-color: #10241b;
+      --bg-accent: #1b3a2d;
+      --env-color: #2d6a4f;
+      --env-flap: #40916c;
+      --env-dark: #1e4b37;
+      --seal-color: #163829;
+      --seal-highlight: #52b788;
+      --paper-color: #f2f9f5;
+      --ink-color: #183628;
+      --muted-ink: #456e5a;
+      --accent-text: #dcf2e7;
+    }
+
+    body.summer {
+      --bg-color: #362c08;
+      --bg-accent: #4d3e0a;
+      --env-color: #eab308;
+      --env-flap: #facc15;
+      --env-dark: #ca8a04;
+      --seal-color: #b45309;
+      --seal-highlight: #f59e0b;
+      --paper-color: #fffdf0;
+      --ink-color: #3b2d02;
+      --muted-ink: #7a6114;
+      --accent-text: #fef3c7;
+    }
+
+    body.autumn {
+      --bg-color: #261810;
+      --bg-accent: #3d271a;
+      --env-color: #6f4e37;
+      --env-flap: #8c6244;
+      --env-dark: #523826;
+      --seal-color: #4a2c1d;
+      --seal-highlight: #a67653;
+      --paper-color: #faf3eb;
+      --ink-color: #3b2314;
+      --muted-ink: #73513a;
+      --accent-text: #f3e4d3;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      font-family: "Montserrat", sans-serif;
+      background: radial-gradient(circle at top, var(--bg-accent) 0%, var(--bg-color) 75%);
+      color: var(--accent-text);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 28px 16px 48px;
+      transition: background 0.5s ease, color 0.35s ease;
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 16px;
+      max-width: 720px;
+    }
+
+    header h1 {
+      font-family: "Cormorant Garamond", serif;
+      font-size: clamp(2rem, 4.5vw, 3rem);
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+
+    header p {
+      font-size: 0.92rem;
+      opacity: 0.88;
+      font-weight: 300;
+    }
+
+    .season-badge {
+      display: inline-block;
+      margin-top: 10px;
+      padding: 4px 14px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.24);
+    }
+
+    .months-nav {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      max-width: 760px;
+      margin: 16px auto 26px;
+    }
+
+    .month-btn {
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      background: var(--btn-bg);
+      color: var(--accent-text);
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-family: inherit;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .month-btn:hover {
+      background: var(--btn-hover);
+      transform: translateY(-1px);
+    }
+
+    .month-btn.active {
+      background: var(--paper-color);
+      color: var(--ink-color);
+      border-color: var(--paper-color);
+      font-weight: 600;
+    }
+
+    .month-btn.locked {
+      opacity: 0.45;
+    }
+
+    .stage {
+      width: 100%;
+      max-width: 680px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .envelope-wrapper {
+      position: relative;
+      width: min(92vw, 440px);
+      height: 280px;
+      cursor: pointer;
+      perspective: 1000px;
+      margin: 22px 0 18px;
+      user-select: none;
+    }
+
+    .envelope-back {
+      position: absolute;
+      inset: 0;
+      background: var(--env-dark);
+      border-radius: 10px;
+      box-shadow: 0 22px 45px rgba(0, 0, 0, 0.42);
+    }
+
+    .letter-preview {
+      position: absolute;
+      left: 5%;
+      right: 5%;
+      bottom: 14px;
+      height: 82%;
+      background: var(--paper-color);
+      color: var(--ink-color);
+      border-radius: 6px;
+      padding: 20px 22px;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.18);
+      transform: translateY(0);
+      transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+      z-index: 2;
+      overflow: hidden;
+    }
+
+    .letter-preview h3 {
+      font-family: "Marck Script", cursive;
+      font-size: 1.7rem;
+      margin-bottom: 6px;
+    }
+
+    .letter-preview p {
+      font-size: 0.85rem;
+      line-height: 1.5;
+      color: var(--muted-ink);
+    }
+
+    .envelope-front {
+      position: absolute;
+      inset: 0;
+      z-index: 3;
+      pointer-events: none;
+      border-radius: 10px;
+      overflow: hidden;
+    }
+
+    .flap-left {
+      position: absolute;
+      inset: 0;
+      background: var(--env-color);
+      clip-path: polygon(0 0, 52% 52%, 0 100%);
+    }
+
+    .flap-right {
+      position: absolute;
+      inset: 0;
+      background: var(--env-color);
+      clip-path: polygon(100% 0, 48% 52%, 100% 100%);
+      filter: brightness(0.95);
+    }
+
+    .flap-bottom {
+      position: absolute;
+      inset: 0;
+      background: var(--env-flap);
+      clip-path: polygon(0 100%, 50% 48%, 100% 100%);
+    }
+
+    .flap-top {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 58%;
+      background: var(--env-flap);
+      clip-path: polygon(0 0, 100% 0, 50% 100%);
+      transform-origin: top center;
+      transform: rotateX(0deg);
+      transition: transform 0.55s ease;
+      z-index: 4;
+      border-top-left-radius: 10px;
+      border-top-right-radius: 10px;
+    }
+
+    .wax-seal {
+      position: absolute;
+      left: 50%;
+      top: 52%;
+      transform: translate(-50%, -50%);
+      width: 62px;
+      height: 62px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 30%, var(--seal-highlight), var(--seal-color));
+      box-shadow: 0 5px 14px rgba(0, 0, 0, 0.45);
+      z-index: 5;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: "Cormorant Garamond", serif;
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: #fff;
+      transition: opacity 0.3s ease, transform 0.3s ease;
+    }
+
+    .envelope-wrapper.open .flap-top {
+      transform: rotateX(180deg);
+      z-index: 1;
+    }
+
+    .envelope-wrapper.open .wax-seal {
+      opacity: 0;
+      transform: translate(-50%, -50%) scale(0.75);
+      pointer-events: none;
+    }
+
+    .envelope-wrapper.open .letter-preview {
+      transform: translateY(-64px);
+    }
+
+    .hint-text {
+      font-size: 0.88rem;
+      opacity: 0.88;
+      margin-bottom: 16px;
+      text-align: center;
+      min-height: 22px;
+    }
+
+    .open-full-btn {
+      display: none;
+      padding: 10px 24px;
+      border-radius: 999px;
+      border: none;
+      background: var(--paper-color);
+      color: var(--ink-color);
+      font-family: inherit;
+      font-weight: 600;
+      font-size: 0.9rem;
+      cursor: pointer;
+      margin-bottom: 20px;
+    }
+
+    .open-full-btn.visible {
+      display: inline-block;
+    }
+
+    .controls {
+      display: flex;
+      gap: 14px;
+      margin-top: 6px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .nav-btn {
+      padding: 9px 20px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      background: var(--btn-bg);
+      color: var(--accent-text);
+      font-family: inherit;
+      font-size: 0.88rem;
+      cursor: pointer;
+    }
+
+    .nav-btn:disabled {
+      opacity: 0.35;
+      cursor: not-allowed;
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.72);
+      backdrop-filter: blur(5px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 100;
+    }
+
+    .modal-backdrop.active {
+      display: flex;
+    }
+
+    .letter-modal {
+      width: min(95vw, 660px);
+      max-height: 88vh;
+      overflow-y: auto;
+      background: var(--paper-color);
+      color: var(--ink-color);
+      border-radius: 14px;
+      padding: 36px 32px 28px;
+      position: relative;
+      border-top: 6px solid var(--env-color);
+    }
+
+    .close-modal {
+      position: absolute;
+      top: 14px;
+      right: 16px;
+      border: none;
+      background: transparent;
+      color: var(--muted-ink);
+      font-size: 1.7rem;
+      cursor: pointer;
+    }
+
+    .modal-month {
+      font-size: 0.8rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--muted-ink);
+      margin-bottom: 6px;
+    }
+
+    .modal-greeting {
+      font-family: "Marck Script", cursive;
+      font-size: 2.2rem;
+      margin-bottom: 18px;
+    }
+
+    .modal-body {
+      font-size: 1rem;
+      line-height: 1.75;
+      margin-bottom: 22px;
+    }
+
+    .modal-body p + p {
+      margin-top: 12px;
+    }
+
+    .modal-link {
+      display: inline-block;
+      margin-bottom: 20px;
+      padding: 9px 18px;
+      border-radius: 8px;
+      background: var(--env-color);
+      color: #fff;
+      text-decoration: none;
+      font-size: 0.88rem;
+    }
+
+    body.summer .modal-link {
+      color: #2b2100;
+      font-weight: 600;
+    }
+
+    .modal-signature {
+      font-family: "Marck Script", cursive;
+      font-size: 1.6rem;
+      text-align: right;
+      margin-bottom: 24px;
+    }
+
+    .modal-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-top: 1px solid rgba(0, 0, 0, 0.12);
+      padding-top: 16px;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .modal-nav-btn {
+      padding: 8px 18px;
+      border-radius: 999px;
+      border: 1px solid var(--env-color);
+      background: transparent;
+      color: var(--ink-color);
+      font-family: inherit;
+      font-size: 0.85rem;
+      cursor: pointer;
+    }
+
+    .modal-nav-btn.primary {
+      background: var(--env-color);
+      color: #fff;
+    }
+
+    body.summer .modal-nav-btn.primary {
+      color: #2b2100;
+      font-weight: 600;
+    }
+
+    .locked-notice {
+      display: none;
+      margin: 24px 0;
+      padding: 18px 24px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      text-align: center;
+      max-width: 440px;
+    }
+
+    .locked-notice.visible {
+      display: block;
+    }
+  </style>
+</head>
+<body class="winter">
+  <header>
+    <h1>12 писем для тебя</h1>
+    <p>По одному письму на каждый месяц 2027 года</p>
+    <div class="season-badge" id="seasonBadge">Зима · Январь 2027</div>
+  </header>
+
+  <nav class="months-nav" id="monthsNav"></nav>
+
+  <main class="stage">
+    <div class="locked-notice" id="lockedNotice"></div>
+
+    <div class="envelope-wrapper" id="envelopeWrapper" title="Нажми, чтобы открыть конверт">
+      <div class="envelope-back"></div>
+      <div class="letter-preview" id="letterPreview">
+        <h3 id="previewGreeting">Моя любимая,</h3>
+        <p id="previewExcerpt">Нажми, чтобы открыть конверт...</p>
+      </div>
+      <div class="envelope-front">
+        <div class="flap-left"></div>
+        <div class="flap-right"></div>
+        <div class="flap-bottom"></div>
+      </div>
+      <div class="flap-top"></div>
+      <div class="wax-seal" id="waxSeal">♥</div>
+    </div>
+
+    <p class="hint-text" id="hintText">Нажми на конверт, чтобы открыть</p>
+    <button class="open-full-btn" id="openFullBtn">Читать письмо полностью</button>
+
+    <div class="controls">
+      <button class="nav-btn" id="prevBtn">← Предыдущий месяц</button>
+      <button class="nav-btn" id="nextBtn">Следующий месяц →</button>
+    </div>
+  </main>
+
+  <div class="modal-backdrop" id="modalBackdrop">
+    <article class="letter-modal">
+      <button class="close-modal" id="closeModal" aria-label="Закрыть">&times;</button>
+      <div class="modal-month" id="modalMonth">Январь 2027</div>
+      <h2 class="modal-greeting" id="modalGreeting">Моя любимая,</h2>
+      <div class="modal-body" id="modalBody"></div>
+      <a class="modal-link" id="modalLink" href="#" target="_blank" rel="noopener noreferrer" style="display: none;">Открыть сюрприз →</a>
+      <div class="modal-signature" id="modalSignature">Твой ♥</div>
+      <div class="modal-footer">
+        <button class="modal-nav-btn" id="modalPrevBtn">← Предыдущий</button>
+        <button class="modal-nav-btn primary" id="modalNextBtn">Следующий месяц →</button>
+      </div>
+    </article>
+  </div>
+
+  <script>
+    const ENABLE_DATE_LOCK = false;
+
+    const seasonLabels = {
+      winter: "Зима",
+      spring: "Весна",
+      summer: "Лето",
+      autumn: "Осень"
+    };
+
+    const letters = [
+      {
+        month: "Январь", short: "Янв", year: 2027, season: "winter", seal: "❄",
+        greeting: "Моя любимая,",
+        paragraphs: [
+          "С Новым 2027 годом! Спасибо тебе за всё хорошее, что было между нами, и за то, что ты остаёшься самым важным человеком в моём дне.",
+          "Пусть это будет твоим первым из двенадцати писем. Обещаю быть рядом в твоих целях, радостях и даже самых загруженных днях."
+        ],
+        signature: "Твой ♥", linkText: "", linkUrl: ""
+      },
+      {
+        month: "Февраль", short: "Фев", year: 2027, season: "winter", seal: "♥",
+        greeting: "Жаным,",
+        paragraphs: [
+          "В феврале просто хочу напомнить, за что я тебя так сильно ценю: за твою искренность, за то, как ты поддерживаешь, и за то, как с тобой легко быть собой даже на расстоянии."
+        ],
+        signature: "Всегда твой ♥", linkText: "", linkUrl: ""
+      },
+      {
+        month: "Март", short: "Мар", year: 2027, season: "spring", seal: "❀",
+        greeting: "С весной, родная,",
+        paragraphs: [
+          "Пусть этой весной в твоей жизни будет больше тепла, лёгкости и поводов улыбаться. Я собрал здесь пару мыслей и треков, которые ассоциируются у меня с тобой."
+        ],
+        signature: "Обнимаю крепко", linkText: "", linkUrl: ""
+      },
+      {
+        month: "Апрель", short: "Апр", year: 2027, season: "spring", seal: "✿",
+        greeting: "Привет, моё счастье,",
+        paragraphs: [
+          "Этот конверт — про наши внутренние мемы и самые смешные моменты. Даже если мы далеко друг от друга, твои сообщения и звонки стабильно делают мой день лучше."
+        ],
+        signature: "С любовью", linkText: "", linkUrl: ""
+      },
+      {
+        month: "Май", short: "Май", year: 2027, season: "spring", seal: "✦",
+        greeting: "Моя хорошая,",
+        paragraphs: [
+          "В мае хочется мечтать о том дне, когда мы наконец увидимся вживую. Напиши мне, что первое мы сделаем при встрече — я точно запомню и устрою это."
+        ],
+        signature: "Жду нашей встречи", linkText: "", linkUrl: ""
+      },
+      {
+        month: "Июнь", short: "Июн", year: 2027, season: "summer", seal: "☀",
+        greeting: "С летом тебя, солнышко,",
+        paragraphs: [
+          "Считай это письмо официальным купоном на идеальное онлайн-свидание: в этот вечер ты выбираешь фильм, игру или тему для разговора, а я полностью в твоём распоряжении."
+        ],
+        signature: "Твой личный кинотеатр", linkText: "", linkUrl: ""
+      },
+      {
+        month: "Июль", short: "Июл", year: 2027, season: "summer", seal: "★",
+        greeting: "Моя сильная и умная,",
+        paragraphs: [
+          "Половина года позади, и я просто хочу напомнить: я тобой очень горжусь. Если вдруг устанешь или начнёшь сомневаться в себе — просто перечитай это письмо."
+        ],
+        signature: "Всегда на твоей стороне", linkText: "", linkUrl: ""
+      },
+      {
+        month: "Август", short: "Авг", year: 2027, season: "summer", seal: "☼",
+        greeting: "Моя любимая,",
+        paragraphs: [
+          "Мини-вопрос августа: 1) Какое наше воспоминание из этого года твоё самое любимое? 2) Какой фильм нам точно надо посмотреть до конца лета?",
+          "Пришли ответы мне в ЛС, как только дочитаешь."
+        ],
+        signature: "Жду твой ответ", linkText: "", linkUrl: ""
+      },
+      {
+        month: "Сентябрь", short: "Сен", year: 2027, season: "autumn", seal: "❧",
+        greeting: "С началом осени, жаным,",
+        paragraphs: [
+          "Пусть эта осень будет для тебя уютной, спокойной и доброй. Не забывай отдыхать, тепло одеваться и знать, что я рядом и всегда выслушаю."
+        ],
+        signature: "Твой тёплый человек", linkText: "", linkUrl: ""
+      },
+      {
+        month: "Октябрь", short: "Окт", year: 2027, season: "autumn", seal: "☕",
+        greeting: "Моя родная,",
+        paragraphs: [
+          "Расстояние — штука непростая, но ты для меня ближе очень многих людей. Спасибо, что выбираешь меня каждый день, даже через экран."
+        ],
+        signature: "Люблю тебя", linkText: "", linkUrl: ""
+      },
+      {
+        month: "Ноябрь", short: "Ноя", year: 2027, season: "autumn", seal: "♥",
+        greeting: "Привет, любимая,",
+        paragraphs: [
+          "Ноябрь — время немного замедлиться и поблагодарить за всё хорошее. Спасибо за твои фото, голосовые, смех и поддержку в этом году."
+        ],
+        signature: "Всегда рядом", linkText: "", linkUrl: ""
+      },
+      {
+        month: "Декабрь", short: "Дек", year: 2027, season: "winter", seal: "❄",
+        greeting: "Моя любимая,",
+        paragraphs: [
+          "Вот ты и открыла последнее, двенадцатое письмо 2027 года. Спасибо, что прошла этот год вместе со мной. Пусть следующий будет для нас ещё ближе, теплее и счастливее."
+        ],
+        signature: "С любовью, в наш 2028 ♥", linkText: "", linkUrl: ""
+      }
+    ];
+
+    let currentIndex = 0;
+    let isOpen = false;
+
+    const monthsNav = document.getElementById("monthsNav");
+    const seasonBadge = document.getElementById("seasonBadge");
+    const envelopeWrapper = document.getElementById("envelopeWrapper");
+    const waxSeal = document.getElementById("waxSeal");
+    const previewGreeting = document.getElementById("previewGreeting");
+    const previewExcerpt = document.getElementById("previewExcerpt");
+    const hintText = document.getElementById("hintText");
+    const openFullBtn = document.getElementById("openFullBtn");
+    const lockedNotice = document.getElementById("lockedNotice");
+    const prevBtn = document.getElementById("prevBtn");
+    const nextBtn = document.getElementById("nextBtn");
+
+    const modalBackdrop = document.getElementById("modalBackdrop");
+    const closeModal = document.getElementById("closeModal");
+    const modalMonth = document.getElementById("modalMonth");
+    const modalGreeting = document.getElementById("modalGreeting");
+    const modalBody = document.getElementById("modalBody");
+    const modalLink = document.getElementById("modalLink");
+    const modalSignature = document.getElementById("modalSignature");
+    const modalPrevBtn = document.getElementById("modalPrevBtn");
+    const modalNextBtn = document.getElementById("modalNextBtn");
+
+    function isMonthLocked(index) {
+      if (!ENABLE_DATE_LOCK) return false;
+      const now = new Date();
+      const target = new Date(letters[index].year, index, 1);
+      return now < target;
+    }
+
+    function applySeason(season) {
+      document.body.className = season;
+    }
+
+    function renderNav() {
+      monthsNav.innerHTML = "";
+      letters.forEach((item, idx) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "month-btn";
+        if (idx === currentIndex) btn.classList.add("active");
+        if (isMonthLocked(idx)) btn.classList.add("locked");
+        btn.textContent = item.short + (isMonthLocked(idx) ? " 🔒" : "");
+        btn.addEventListener("click", () => selectMonth(idx));
+        monthsNav.appendChild(btn);
+      });
+    }
+
+    function selectMonth(index) {
+      currentIndex = index;
+      isOpen = false;
+      const letter = letters[currentIndex];
+      const locked = isMonthLocked(currentIndex);
+
+      applySeason(letter.season);
+      seasonBadge.textContent = seasonLabels[letter.season] + " · " + letter.month + " " + letter.year;
+      waxSeal.textContent = letter.seal;
+      previewGreeting.textContent = letter.greeting;
+      previewExcerpt.textContent = letter.paragraphs[0].slice(0, 115) + "...";
+
+      envelopeWrapper.classList.remove("open");
+      openFullBtn.classList.remove("visible");
+
+      if (locked) {
+        envelopeWrapper.style.display = "none";
+        hintText.style.display = "none";
+        lockedNotice.classList.add("visible");
+        lockedNotice.textContent = "Письмо за " + letter.month.toLowerCase() + " откроется 1 " + letter.month.toLowerCase() + " " + letter.year + ".";
+      } else {
+        envelopeWrapper.style.display = "block";
+        hintText.style.display = "block";
+        hintText.textContent = "Нажми на конверт, чтобы открыть";
+        lockedNotice.classList.remove("visible");
+      }
+
+      prevBtn.disabled = currentIndex === 0;
+      nextBtn.disabled = currentIndex === letters.length - 1;
+      renderNav();
+    }
+
+    function openModal() {
+      const letter = letters[currentIndex];
+      modalMonth.textContent = letter.month + " " + letter.year + " · " + seasonLabels[letter.season];
+      modalGreeting.textContent = letter.greeting;
+      modalBody.innerHTML = letter.paragraphs.map((p) => "<p>" + p + "</p>").join("");
+      modalSignature.textContent = letter.signature;
+
+      if (letter.linkUrl) {
+        modalLink.href = letter.linkUrl;
+        modalLink.textContent = letter.linkText || "Открыть сюрприз →";
+        modalLink.style.display = "inline-block";
+      } else {
+        modalLink.style.display = "none";
+      }
+
+      modalPrevBtn.disabled = currentIndex === 0;
+      modalNextBtn.disabled = currentIndex === letters.length - 1;
+      modalBackdrop.classList.add("active");
+    }
+
+    function closeModalWindow() {
+      modalBackdrop.classList.remove("active");
+    }
+
+    envelopeWrapper.addEventListener("click", () => {
+      if (isMonthLocked(currentIndex)) return;
+      if (!isOpen) {
+        isOpen = true;
+        envelopeWrapper.classList.add("open");
+        hintText.textContent = "Нажми на письмо, чтобы прочитать полностью";
+        openFullBtn.classList.add("visible");
+      } else {
+        openModal();
+      }
+    });
+
+    openFullBtn.addEventListener("click", openModal);
+    closeModal.addEventListener("click", closeModalWindow);
+    modalBackdrop.addEventListener("click", (e) => {
+      if (e.target === modalBackdrop) closeModalWindow();
+    });
+
+    prevBtn.addEventListener("click", () => {
+      if (currentIndex > 0) selectMonth(currentIndex - 1);
+    });
+
+    nextBtn.addEventListener("click", () => {
+      if (currentIndex < letters.length - 1) selectMonth(currentIndex + 1);
+    });
+
+    modalPrevBtn.addEventListener("click", () => {
+      if (currentIndex > 0) {
+        selectMonth(currentIndex - 1);
+        if (!isMonthLocked(currentIndex)) openModal();
+        else closeModalWindow();
+      }
+    });
+
+    modalNextBtn.addEventListener("click", () => {
+      if (currentIndex < letters.length - 1) {
+        selectMonth(currentIndex + 1);
+        if (!isMonthLocked(currentIndex)) openModal();
+        else closeModalWindow();
+      }
+    });
+
+    selectMonth(0);
+  </script>
+</body>
+</html>
