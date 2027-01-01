@@ -446,7 +446,7 @@
     /* Пластинка в стиле самого письма */
     .modal-vinyl {
       display: none;
-      margin: 14px 0 22px;
+      margin: 14px 0 16px;
       padding: 18px 20px;
       border-radius: 14px;
       background: rgba(0, 0, 0, 0.035);
@@ -499,6 +499,8 @@
       width: 118px;
       height: 118px;
       border: none;
+      outline: none;
+      border-radius: 50%;
       background: transparent;
       cursor: pointer;
       display: grid;
@@ -591,6 +593,90 @@
       font-size: 0.8rem;
       color: var(--muted-ink);
       min-height: 18px;
+    }
+
+    /* Карточка голосового сообщения в стиле письма */
+    .modal-voice {
+      display: none;
+      margin: 0 0 22px;
+      padding: 16px 18px;
+      border-radius: 14px;
+      background: rgba(0, 0, 0, 0.035);
+      border: 1px solid rgba(0, 0, 0, 0.1);
+    }
+
+    .modal-voice.visible {
+      display: block;
+    }
+
+    .modal-voice__head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+
+    .modal-voice__title {
+      font-family: "Cormorant Garamond", serif;
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--ink-color);
+    }
+
+    .modal-voice__sub {
+      font-size: 0.78rem;
+      color: var(--muted-ink);
+    }
+
+    .voice-player {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 10px 14px;
+      border-radius: 999px;
+      background: var(--paper-color);
+      border: 1px solid rgba(0, 0, 0, 0.12);
+    }
+
+    .voice-play-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: none;
+      background: var(--env-color);
+      color: var(--paper-color);
+      font-size: 0.9rem;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    body.summer .voice-play-btn {
+      color: #2b2100;
+    }
+
+    .voice-progress {
+      flex: 1;
+      accent-color: var(--env-color);
+      cursor: pointer;
+      min-width: 110px;
+    }
+
+    .voice-time {
+      font-size: 0.78rem;
+      color: var(--muted-ink);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    .modal-voice__status {
+      margin-top: 8px;
+      font-size: 0.78rem;
+      color: var(--muted-ink);
+      min-height: 16px;
     }
 
     @keyframes vinylSpin {
@@ -705,6 +791,19 @@
         <div class="modal-vinyl__status" id="modalVinylStatus">Нажми на пластинку</div>
       </section>
 
+      <section class="modal-voice" id="modalVoice">
+        <div class="modal-voice__head">
+          <div class="modal-voice__title" id="modalVoiceTitle">Послушай перед ЕНТ</div>
+          <div class="modal-voice__sub" id="modalVoiceSub">Голосовое от меня</div>
+        </div>
+        <div class="voice-player">
+          <button class="voice-play-btn" id="voicePlayBtn" type="button" aria-label="Воспроизвести голосовое">▶</button>
+          <input class="voice-progress" id="voiceProgress" type="range" min="0" max="100" value="0" step="0.1" aria-label="Перемотка голосового" />
+          <span class="voice-time" id="voiceTime">0:00 / 0:00</span>
+        </div>
+        <div class="modal-voice__status" id="modalVoiceStatus"></div>
+      </section>
+
       <div class="modal-footer">
         <button class="modal-nav-btn" id="modalPrevBtn">← Предыдущий</button>
         <button class="modal-nav-btn primary" id="modalNextBtn">Следующий месяц →</button>
@@ -739,6 +838,11 @@
           title: "Eminem — Lose Yourself",
           sub: "Настрой на 22 января",
           audioSrc: "lose-yourself.mp3"
+        },
+        voice: {
+          title: "Послушай перед ЕНТ",
+          sub: "Голосовое от меня",
+          audioSrc: "audio1.mp3"
         }
       },
       {
@@ -866,36 +970,81 @@
     const modalVinylRing = document.getElementById("modalVinylRing");
     const modalVinylIcon = document.getElementById("modalVinylIcon");
     const modalVinylStatus = document.getElementById("modalVinylStatus");
-    const audioPlayer = new Audio();
+    const vinylAudio = new Audio();
+
+    const modalVoice = document.getElementById("modalVoice");
+    const modalVoiceTitle = document.getElementById("modalVoiceTitle");
+    const modalVoiceSub = document.getElementById("modalVoiceSub");
+    const voicePlayBtn = document.getElementById("voicePlayBtn");
+    const voiceProgress = document.getElementById("voiceProgress");
+    const voiceTime = document.getElementById("voiceTime");
+    const modalVoiceStatus = document.getElementById("modalVoiceStatus");
+    const voiceAudio = new Audio();
+
+    function formatTime(sec) {
+      if (!Number.isFinite(sec) || sec < 0) return "0:00";
+      const m = Math.floor(sec / 60);
+      const s = Math.floor(sec % 60);
+      return m + ":" + String(s).padStart(2, "0");
+    }
 
     function stopVinyl() {
-      audioPlayer.pause();
-      audioPlayer.currentTime = 0;
+      vinylAudio.pause();
+      vinylAudio.currentTime = 0;
       vinylStage.classList.remove("playing");
       modalVinylRing.classList.remove("playing");
       modalVinylIcon.textContent = "▶";
-      modalVinylStatus.textContent = audioPlayer.src ? "Нажми на пластинку" : "";
+      modalVinylStatus.textContent = vinylAudio.src ? "Нажми на пластинку" : "";
     }
 
-    function syncModalVinyl(letter) {
+    function stopVoice(resetPos = true) {
+      voiceAudio.pause();
+      if (resetPos) {
+        voiceAudio.currentTime = 0;
+        voiceProgress.value = 0;
+      }
+      voicePlayBtn.textContent = "▶";
+      voiceTime.textContent = "0:00 / " + formatTime(voiceAudio.duration);
+    }
+
+    function stopAllModalAudio() {
       stopVinyl();
+      stopVoice(true);
+    }
+
+    function syncModalMedia(letter) {
+      stopAllModalAudio();
+
       if (letter.vinyl && letter.vinyl.audioSrc) {
-        audioPlayer.src = letter.vinyl.audioSrc;
+        vinylAudio.src = letter.vinyl.audioSrc;
         modalTrackTitle.textContent = letter.vinyl.title || "Трек месяца";
         modalTrackSub.textContent = letter.vinyl.sub || "Пластинка месяца";
         modalVinylStatus.textContent = "Нажми на пластинку";
         modalVinyl.classList.add("visible");
       } else {
-        audioPlayer.removeAttribute("src");
+        vinylAudio.removeAttribute("src");
         modalVinyl.classList.remove("visible");
+      }
+
+      if (letter.voice && letter.voice.audioSrc) {
+        voiceAudio.src = letter.voice.audioSrc;
+        modalVoiceTitle.textContent = letter.voice.title || "Послушай перед ЕНТ";
+        modalVoiceSub.textContent = letter.voice.sub || "Голосовое от меня";
+        modalVoiceStatus.textContent = "";
+        voiceTime.textContent = "0:00 / 0:00";
+        modalVoice.classList.add("visible");
+      } else {
+        voiceAudio.removeAttribute("src");
+        modalVoice.classList.remove("visible");
       }
     }
 
     modalVinylBtn.addEventListener("click", async () => {
-      if (!audioPlayer.src) return;
-      if (audioPlayer.paused) {
+      if (!vinylAudio.src) return;
+      if (vinylAudio.paused) {
+        stopVoice(false);
         try {
-          await audioPlayer.play();
+          await vinylAudio.play();
           vinylStage.classList.add("playing");
           modalVinylRing.classList.add("playing");
           modalVinylIcon.textContent = "❚❚";
@@ -909,7 +1058,45 @@
       }
     });
 
-    audioPlayer.addEventListener("ended", stopVinyl);
+    vinylAudio.addEventListener("ended", stopVinyl);
+
+    voicePlayBtn.addEventListener("click", async () => {
+      if (!voiceAudio.src) return;
+      if (voiceAudio.paused) {
+        stopVinyl();
+        try {
+          await voiceAudio.play();
+          voicePlayBtn.textContent = "❚❚";
+          modalVoiceStatus.textContent = "Воспроизводится...";
+        } catch {
+          stopVoice(false);
+          modalVoiceStatus.textContent = "Загрузи audio1.mp3 в корень репозитория";
+        }
+      } else {
+        stopVoice(false);
+        modalVoiceStatus.textContent = "";
+      }
+    });
+
+    voiceAudio.addEventListener("loadedmetadata", () => {
+      voiceTime.textContent = formatTime(voiceAudio.currentTime) + " / " + formatTime(voiceAudio.duration);
+    });
+
+    voiceAudio.addEventListener("timeupdate", () => {
+      if (!Number.isFinite(voiceAudio.duration) || voiceAudio.duration <= 0) return;
+      voiceProgress.value = String((voiceAudio.currentTime / voiceAudio.duration) * 100);
+      voiceTime.textContent = formatTime(voiceAudio.currentTime) + " / " + formatTime(voiceAudio.duration);
+    });
+
+    voiceProgress.addEventListener("input", () => {
+      if (!Number.isFinite(voiceAudio.duration) || voiceAudio.duration <= 0) return;
+      voiceAudio.currentTime = (Number(voiceProgress.value) / 100) * voiceAudio.duration;
+    });
+
+    voiceAudio.addEventListener("ended", () => {
+      stopVoice(true);
+      modalVoiceStatus.textContent = "";
+    });
 
     function isMonthLocked(index) {
       if (!ENABLE_DATE_LOCK) return false;
@@ -983,7 +1170,7 @@
         modalLink.style.display = "none";
       }
 
-      syncModalVinyl(letter);
+      syncModalMedia(letter);
 
       modalPrevBtn.disabled = currentIndex === 0;
       modalNextBtn.disabled = currentIndex === letters.length - 1;
@@ -991,7 +1178,7 @@
     }
 
     function closeModalWindow() {
-      stopVinyl();
+      stopAllModalAudio();
       modalBackdrop.classList.remove("active");
     }
 
