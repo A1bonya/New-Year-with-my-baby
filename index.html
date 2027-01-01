@@ -1,0 +1,23 @@
+<script>
+  const seasons = [
+    ["Янв", "winter"], ["Фев", "winter"], ["Мар", "spring"], ["Апр", "spring"],
+    ["Май", "spring"], ["Июн", "summer"], ["Июл", "summer"], ["Авг", "summer"],
+    ["Сен", "autumn"], ["Окт", "autumn"], ["Ноя", "autumn"], ["Дек", "winter"]
+  ];
+  let idx = 0;
+  const nav = document.getElementById("monthsNav");
+  const badge = document.getElementById("seasonBadge");
+
+  function render() {
+    document.body.className = seasons[idx][1];
+    badge.textContent = seasons[idx][0] + " · " + seasons[idx][1];
+    nav.innerHTML = seasons.map(([m], i) =>
+      `<button class="month-btn ${i === idx ? "active" : ""}" onclick="go(${i})">${m}</button>`
+    ).join("");
+  }
+  window.go = (i) => { idx = i; render(); };
+  document.getElementById("prevBtn").onclick = () => { if (idx > 0) { idx--; render(); } };
+  document.getElementById("nextBtn").onclick = () => { if (idx < 11) { idx++; render(); } };
+  document.getElementById("envelopeWrapper").onclick = (e) => e.currentTarget.classList.toggle("open");
+  render();
+</script>
