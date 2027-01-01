@@ -1,0 +1,781 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>12 писем для тебя — 2027</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts с поддержкой кириллицы -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Inter:wght@400;500;600&family=Lora:ital,wght@0,400;0,500;0,600;1,400&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --bg-warm: #a6a6a6;
+      --bg-warm-light: #b8b5b2;
+      --env-front: #8e443d;
+      --env-side: #7d3a33;
+      --env-bottom: #984b43;
+      --env-flap: #a04f47;
+      --env-inner: #5a2520;
+      --ink: #5a2621;
+      --seal-dark: #5c1914;
+      --seal-mid: #8c2820;
+      --seal-light: #b33b30;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: 'Inter', sans-serif;
+      background: radial-gradient(circle at top center, #bcb9b6 0%, #a6a6a6 55%, #969390 100%);
+      color: var(--ink);
+      overflow-x: hidden;
+    }
+
+    .font-serif-title {
+      font-family: 'Playfair Display', serif;
+    }
+
+    .font-script {
+      font-family: 'Great Vibes', cursive;
+    }
+
+    .font-letter {
+      font-family: 'Lora', serif;
+    }
+
+    /* Тонкая полоса выбора месяцев сверху */
+    .month-strip::-webkit-scrollbar {
+      height: 4px;
+    }
+    .month-strip::-webkit-scrollbar-thumb {
+      background: rgba(90, 38, 33, 0.25);
+      border-radius: 999px;
+    }
+
+    /* Сцена конверта */
+    .envelope-stage {
+      perspective: 1200px;
+      width: min(92vw, 440px);
+      height: min(62vw, 290px);
+      position: relative;
+      margin: 0 auto;
+    }
+
+    .envelope {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      cursor: pointer;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+      transition: transform 0.35s ease;
+    }
+
+    .envelope:hover {
+      transform: translateY(-3px);
+    }
+
+    /* Внутренность конверта */
+    .envelope-back {
+      position: absolute;
+      inset: 0;
+      background: var(--env-inner);
+      border-radius: 6px;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.28);
+      z-index: 1;
+    }
+
+    /* Выглядывающее письмо */
+    .letter-peek {
+      position: absolute;
+      left: 6%;
+      right: 6%;
+      bottom: 8%;
+      height: 86%;
+      background: #fffdfb;
+      border-radius: 10px;
+      padding: 18px 20px;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.16);
+      z-index: 2;
+      transform: translateY(0%);
+      transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.4s ease;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+
+    .envelope.is-open .letter-peek {
+      transform: translateY(-48%);
+      box-shadow: 0 14px 30px rgba(0, 0, 0, 0.22);
+      cursor: pointer;
+      z-index: 3;
+    }
+
+    .envelope.is-open .letter-peek:hover {
+      transform: translateY(-53%);
+    }
+
+    /* Боковые и нижний клапаны конверта (SVG-маска через clip-path) */
+    .envelope-left {
+      position: absolute;
+      inset: 0;
+      background: var(--env-side);
+      clip-path: polygon(0 0, 52% 52%, 0 100%);
+      border-radius: 6px;
+      z-index: 4;
+      pointer-events: none;
+    }
+
+    .envelope-right {
+      position: absolute;
+      inset: 0;
+      background: #73322c;
+      clip-path: polygon(100% 0, 48% 52%, 100% 100%);
+      border-radius: 6px;
+      z-index: 4;
+      pointer-events: none;
+    }
+
+    .envelope-bottom {
+      position: absolute;
+      inset: 0;
+      background: var(--env-bottom);
+      clip-path: polygon(0 100%, 50% 48%, 100% 100%);
+      border-radius: 6px;
+      z-index: 5;
+      pointer-events: none;
+      filter: drop-shadow(0 -2px 4px rgba(0, 0, 0, 0.12));
+    }
+
+    /* Верхний открывающийся клапан */
+    .envelope-flap {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 58%;
+      background: var(--env-flap);
+      clip-path: polygon(0 0, 100% 0, 50% 100%);
+      transform-origin: top center;
+      transform: rotateX(0deg);
+      transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1), z-index 0.1s linear 0.25s;
+      z-index: 6;
+      border-top-left-radius: 6px;
+      border-top-right-radius: 6px;
+      pointer-events: none;
+      filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.18));
+    }
+
+    .envelope.is-open .envelope-flap {
+      transform: rotateX(180deg);
+      z-index: 1;
+    }
+
+    /* Восковая печать в центре */
+    .wax-seal {
+      position: absolute;
+      top: 52%;
+      left: 50%;
+      transform: translate(-50%, -50%) scale(1);
+      width: 68px;
+      height: 68px;
+      border-radius: 50%;
+      background:
+        radial-gradient(circle at 32% 28%, var(--seal-light) 0%, var(--seal-mid) 45%, var(--seal-dark) 100%);
+      box-shadow:
+        0 6px 14px rgba(0, 0, 0, 0.42),
+        inset 0 2px 6px rgba(255, 220, 210, 0.32),
+        inset 0 -4px 8px rgba(30, 5, 3, 0.55);
+      z-index: 7;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: opacity 0.35s ease, transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+      pointer-events: none;
+    }
+
+    .wax-seal::before {
+      content: '';
+      position: absolute;
+      inset: 6px;
+      border-radius: 50%;
+      border: 1.5px solid rgba(255, 215, 205, 0.28);
+      box-shadow: inset 0 2px 5px rgba(25, 5, 5, 0.45);
+    }
+
+    .envelope.is-open .wax-seal {
+      opacity: 0;
+      transform: translate(-50%, -50%) scale(0.65);
+    }
+
+    /* Декоративные сердечки в полноэкранном режиме письма */
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px) rotate(-3deg); }
+      50% { transform: translateY(-10px) rotate(3deg); }
+    }
+
+    .float-heart {
+      animation: floatSlow 5.5s ease-in-out infinite;
+    }
+
+    .float-heart-delayed {
+      animation: floatSlow 6.5s ease-in-out infinite;
+      animation-delay: 1.4s;
+    }
+
+    /* Плавное появление карточки письма */
+    @keyframes letterReveal {
+      0% {
+        opacity: 0;
+        transform: translateY(28px) scale(0.95);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    .animate-letter-reveal {
+      animation: letterReveal 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    /* Тонкая линия бумаги внутри письма */
+    .paper-card {
+      background:
+        linear-gradient(180deg, rgba(255, 255, 255, 0.98) 0%, rgba(253, 249, 246, 0.98) 100%);
+      box-shadow: 0 22px 55px rgba(0, 0, 0, 0.22);
+    }
+  </style>
+</head>
+<body class="flex flex-col min-h-screen">
+
+  <!-- Верхняя панель навигации по месяцам (1–12) -->
+  <header class="w-full px-3 pt-4 pb-2 z-20">
+    <div class="max-w-4xl mx-auto flex flex-col items-center gap-2">
+      <div class="w-full overflow-x-auto month-strip pb-1">
+        <div id="monthSelector" class="flex items-center justify-start sm:justify-center gap-1.5 min-w-max px-1">
+          <!-- Кнопки 1–12 добавляются через JavaScript -->
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Основная рабочая область -->
+  <main class="flex-1 flex flex-col items-center justify-center px-4 py-6 relative">
+
+    <!-- СОСТОЯНИЕ 1 и 2: Закрытый / Открытый конверт -->
+    <section id="envelopeView" class="w-full max-w-xl flex flex-col items-center text-center transition-all duration-300">
+      <p id="monthBadge" class="uppercase tracking-[0.22em] text-xs font-semibold text-[#5a2621]/80 mb-2">
+        Январь 2027
+      </p>
+
+      <h1 id="envelopeTitle" class="font-serif-title text-3xl sm:text-4xl md:text-[42px] font-bold text-[#73322c] drop-shadow-sm mb-10 sm:mb-12">
+        A Letter for You!
+      </h1>
+
+      <!-- Интерактивный конверт -->
+      <div class="envelope-stage">
+        <div id="envelope" class="envelope" role="button" tabindex="0" aria-label="Открыть конверт">
+          <div class="envelope-back"></div>
+
+          <!-- Выглядывающий лист письма -->
+          <div id="letterPeek" class="letter-peek" role="button" tabindex="0" aria-label="Прочитать письмо">
+            <span id="peekGreeting" class="font-script text-3xl sm:text-4xl text-[#8e443d] leading-tight mb-1">
+              Моя любимая
+            </span>
+            <p id="peekExcerpt" class="font-letter text-xs sm:text-sm text-[#5a2621] leading-relaxed line-clamp-5">
+              Нажми сюда, чтобы развернуть письмо полностью...
+            </p>
+          </div>
+
+          <div class="envelope-left"></div>
+          <div class="envelope-right"></div>
+          <div class="envelope-bottom"></div>
+          <div class="envelope-flap"></div>
+
+          <!-- Восковая печать -->
+          <div class="wax-seal" aria-hidden="true">
+            <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="rgba(255,220,210,0.85)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" fill="rgba(255,205,195,0.22)" />
+            </svg>
+          </div>
+        </div>
+      </div>
+
+      <!-- Подсказка под конвертом -->
+      <p id="envelopeHint" class="mt-7 text-sm sm:text-base font-medium text-[#73322c] tracking-wide">
+        (нажми на конверт, чтобы открыть)
+      </p>
+
+      <!-- Сообщение, если письмо заблокировано по дате -->
+      <div id="lockNotice" class="hidden mt-4 px-4 py-2 rounded-full bg-[#fffdfb]/80 text-[#73322c] text-xs sm:text-sm font-medium shadow-sm">
+      </div>
+    </section>
+
+    <!-- СОСТОЯНИЕ 3: Развёрнутое письмо на весь экран -->
+    <section id="fullLetterView" class="hidden w-full max-w-3xl mx-auto relative z-10">
+      <!-- Декоративные плавающие сердечки по краям -->
+      <div class="hidden sm:block pointer-events-none select-none absolute -left-14 top-10 text-[#b5372e]/75 float-heart">
+        <svg width="56" height="56" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+        </svg>
+      </div>
+      <div class="hidden sm:block pointer-events-none select-none absolute -right-12 top-20 text-[#d87067]/70 float-heart-delayed">
+        <svg width="46" height="46" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+        </svg>
+      </div>
+      <div class="hidden sm:block pointer-events-none select-none absolute -right-10 bottom-24 text-[#b5372e]/65 float-heart">
+        <svg width="38" height="38" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+        </svg>
+      </div>
+
+      <!-- Карточка письма -->
+      <article class="paper-card animate-letter-reveal rounded-2xl px-6 py-8 sm:px-12 sm:py-12 border border-[#e7dbd4]">
+        <div class="flex items-center justify-between gap-2 mb-6 pb-4 border-b border-[#8e443d]/15">
+          <span id="fullMonthLabel" class="text-xs sm:text-sm uppercase tracking-[0.2em] font-semibold text-[#8e443d]">
+            Январь 2027
+          </span>
+          <button id="closeLetterBtn" type="button" class="text-xs sm:text-sm font-medium text-[#73322c]/80 hover:text-[#73322c] px-3 py-1.5 rounded-full hover:bg-[#8e443d]/10 transition">
+            Закрыть конверт ✕
+          </button>
+        </div>
+
+        <h2 id="fullGreeting" class="font-script text-4xl sm:text-6xl text-[#8e443d] text-center mb-6 sm:mb-8">
+          Моя любимая
+        </h2>
+
+        <div id="fullBody" class="font-letter text-[15px] sm:text-[17px] leading-[1.85] text-[#4e211c] whitespace-pre-line max-w-2xl mx-auto">
+          <!-- Текст письма подставляется сюда -->
+        </div>
+
+        <!-- Подпись -->
+        <div class="mt-8 sm:mt-10 pt-5 border-t border-[#8e443d]/15 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 max-w-2xl mx-auto">
+          <p id="fullSignature" class="font-script text-3xl text-[#8e443d]">
+            С любовью, твой
+          </p>
+          <a id="customLinkBtn" href="#" target="_blank" rel="noopener noreferrer" class="hidden inline-flex items-center justify-center px-4 py-2 rounded-full bg-[#8e443d]/10 hover:bg-[#8e443d]/20 text-[#73322c] text-xs sm:text-sm font-medium transition">
+            Открыть сюрприз ✨
+          </a>
+        </div>
+
+        <!-- Навигация между месяцами -->
+        <nav class="mt-8 sm:mt-10 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
+          <button id="prevMonthBtn" type="button" class="px-5 py-3 rounded-xl border border-[#8e443d]/25 text-[#73322c] text-sm font-medium hover:bg-[#8e443d]/10 disabled:opacity-35 disabled:pointer-events-none transition">
+            ← Предыдущий месяц
+          </button>
+
+          <button id="nextMonthBtn" type="button" class="px-5 py-3 rounded-xl bg-[#8e443d] hover:bg-[#73322c] text-[#fffdfb] text-sm font-medium shadow-md hover:shadow-lg disabled:opacity-40 disabled:pointer-events-none transition">
+            Следующий месяц →
+          </button>
+        </nav>
+      </article>
+    </section>
+  </main>
+
+  <footer class="w-full py-4 text-center text-xs text-[#5a2621]/70">
+    12 писем на 2027 год · сделано с любовью
+  </footer>
+
+  <script>
+    /**
+     * =====================================================================
+     * НАСТРОЙКИ БЛОКИРОВКИ ПО ДАТЕ
+     * =====================================================================
+     * Если поставить true, то конверт будет открываться только с наступлением
+     * указанной даты (openDate). Для проверки оставь false.
+     */
+    const ENABLE_DATE_LOCK = false;
+
+    /**
+     * =====================================================================
+     * МАССИВ ВСЕХ 12 ПИСЕМ НА 2027 ГОД
+     * =====================================================================
+     * Ты можешь легко заменить здесь любой текст:
+     * - monthShort: короткая подпись на верхней полоске
+     * - monthLabel: название месяца над конвертом
+     * - openDate:   дата открытия (YYYY-MM-DD), если ENABLE_DATE_LOCK = true
+     * - title:      заголовок над закрытым конвертом
+     * - greeting:   обращение рукописным шрифтом
+     * - body:       основной текст письма (переносы строк сохраняются)
+     * - signature:  подпись внизу письма
+     * - linkUrl:    (необязательно) ссылка на песню, видео, Canva или плейлист
+     * - linkLabel:  текст кнопки для ссылки
+     */
+    const letters = [
+      {
+        monthShort: "Янв",
+        monthLabel: "Январь 2027",
+        openDate: "2027-01-01",
+        title: "Письмо для тебя",
+        greeting: "С Новым годом, родная",
+        body: `Начинается наш 2027 год — и я хочу, чтобы каждый его месяц начинался для тебя с маленького напоминания о том, как сильно ты мне дорога.
+
+Даже если сейчас нас разделяют километры и мы не можем просто обняться вживую, я чувствую тебя рядом каждый день: в твоих сообщениях, в твоём голосе и в том, как ты делаешь мои дни теплее.
+
+Спасибо тебе за ту новогоднюю презентацию и сайт — это было безумно приятно. Пусть в этом году у нас будет ещё больше общих поводов улыбаться, а расстояние когда-нибудь наконец закончится.`,
+        signature: "Всегда твой",
+        linkUrl: "",
+        linkLabel: "Песня этого месяца ♪"
+      },
+      {
+        monthShort: "Фев",
+        monthLabel: "Февраль 2027",
+        openDate: "2027-02-01",
+        title: "Для самого тёплого человека",
+        greeting: "Привет, любимая",
+        body: `Февраль обычно холодный и короткий, но рядом с тобой даже самая длинная зима ощущается намного уютнее.
+
+Если вдруг в этом месяце станет грустно или тяжело — просто открой это письмо и вспомни, что где-то есть человек, который безумно гордится тобой и всегда на твоей стороне.
+
+Давай в этом месяце устроим себе хотя бы один вечер только для нас: выберем фильм, заварим что-нибудь горячее и просто побудем вместе в звонке.`,
+        signature: "Обнимаю крепко",
+        linkUrl: "",
+        linkLabel: "Открыть плейлист ♪"
+      },
+      {
+        monthShort: "Мар",
+        monthLabel: "Март 2027",
+        openDate: "2027-03-01",
+        title: "Весенний конверт",
+        greeting: "С весной тебя",
+        body: `Вот и весна пришла! Вместе с ней хочется пожелать тебе лёгкости, новых идей и побольше солнечных дней — и на улице, и внутри.
+
+Ты сама для меня как весна: после разговоров с тобой всегда становится светлее и спокойнее. Береги себя, не переутомляйся и помни, что ты заслуживаешь самого доброго отношения.`,
+        signature: "С любовью",
+        linkUrl: "",
+        linkLabel: "Посмотреть сюрприз ✨"
+      },
+      {
+        monthShort: "Апр",
+        monthLabel: "Апрель 2027",
+        openDate: "2027-04-01",
+        title: "Маленькое напоминание",
+        greeting: "Моё счастье",
+        body: `Этот год идёт быстро, и иногда в суете можно забыть сказать самые простые вещи. Поэтому скажу прямо сейчас: ты невероятная.
+
+Мне нравится твоя искренность, твоё чувство юмора и то, как ты умеешь замечать детали. Спасибо, что ты есть в моей жизни именно такой, какая ты есть.`,
+        signature: "Твой",
+        linkUrl: "",
+        linkLabel: "Открыть ссылку"
+      },
+      {
+        monthShort: "Май",
+        monthLabel: "Май 2027",
+        openDate: "2027-05-01",
+        title: "Тёплое письмо",
+        greeting: "Привет, моя хорошая",
+        body: `Май — это уже почти лето. Надеюсь, у тебя сейчас хорошее настроение и хватает сил на все дела и планы.
+
+Обещаю, что мы ещё обязательно погуляем по-настоящему, без экранов и наушников. А пока я просто собираю в голове все моменты, которыми хочу поделиться с тобой при встрече.`,
+        signature: "С теплом и любовью",
+        linkUrl: "",
+        linkLabel: "Открыть ссылку"
+      },
+      {
+        monthShort: "Июн",
+        monthLabel: "Июнь 2027",
+        openDate: "2027-06-01",
+        title: "Половина года вместе",
+        greeting: "С первым днём лета",
+        body: `Вот уже прошла половина 2027 года! Представь, сколько всего мы уже успели пережить, обсудить и запомнить.
+
+Пусть это лето будет для тебя ярким, спокойным и полным приятных мелочей. Отдыхай, слушай любимую музыку и не забывай радовать себя.`,
+        signature: "Всегда рядом",
+        linkUrl: "",
+        linkLabel: "Открыть ссылку"
+      },
+      {
+        monthShort: "Июл",
+        monthLabel: "Июль 2027",
+        openDate: "2027-07-01",
+        title: "Летняя записка",
+        greeting: "Моя любимая",
+        body: `Июльские вечера созданы для долгих разговоров обо всём на свете. Я очень ценю каждую нашу минуту вместе — даже когда мы просто молчим или смотрим что-то параллельно.
+
+Спасибо за то, что остаёшься рядом и продолжаешь выбирать меня.`,
+        signature: "Целую",
+        linkUrl: "",
+        linkLabel: "Открыть ссылку"
+      },
+      {
+        monthShort: "Авг",
+        monthLabel: "Август 2027",
+        openDate: "2027-08-01",
+        title: "Небольшая пауза",
+        greeting: "Привет, солнышко",
+        body: `Август всегда немного грустный, потому что лето заканчивается, но я хочу, чтобы ты запомнила его тёплым.
+
+Не торопи события и не переживай за то, что пока не зависит от тебя. У нас с тобой всё обязательно сложится самым лучшим образом.`,
+        signature: "Твой человек",
+        linkUrl: "",
+        linkLabel: "Открыть ссылку"
+      },
+      {
+        monthShort: "Сен",
+        monthLabel: "Сентябрь 2027",
+        openDate: "2027-09-01",
+        title: "Осеннее письмо",
+        greeting: "Здравствуй, родная",
+        body: `Осень — идеальное время для новых стартов, горячего чая и уютных созвонов. Если вдруг навалится много дел или учёбы/работы, просто напиши мне — я всегда готов выслушать и поддержать.
+
+Ты сильнее, чем иногда сама о себе думаешь, и я в тебя безумно верю.`,
+        signature: "С любовью",
+        linkUrl: "",
+        linkLabel: "Открыть ссылку"
+      },
+      {
+        monthShort: "Окт",
+        monthLabel: "Октябрь 2027",
+        openDate: "2027-10-01",
+        title: "Для уюта в октябре",
+        greeting: "Моя хорошая",
+        body: `Пусть этот октябрь не будет серым. Завернись в плед, включи любимый сериал и знай, что я мысленно сижу рядом и держу тебя за руку.
+
+Очень скучаю по тебе и бесконечно ценю всё, что между нами есть.`,
+        signature: "Крепко обнимаю",
+        linkUrl: "",
+        linkLabel: "Открыть ссылку"
+      },
+      {
+        monthShort: "Ноя",
+        monthLabel: "Ноябрь 2027",
+        openDate: "2027-11-01",
+        title: "Почти зима",
+        greeting: "Привет, любимая",
+        body: `Ноябрь — один из самых непростых месяцев в году, когда рано темнеет и часто нет сил. Поэтому это письмо — просто большой запас тепла для тебя.
+
+Отдыхай чаще, не ругай себя за усталость и помни: скоро снова декабрь, и мы будем подводить итоги ещё одного нашего года.`,
+        signature: "Всегда твой",
+        linkUrl: "",
+        linkLabel: "Открыть ссылку"
+      },
+      {
+        monthShort: "Дек",
+        monthLabel: "Декабрь 2027",
+        openDate: "2027-12-01",
+        title: "Последнее письмо 2027 года",
+        greeting: "С наступающим, родная",
+        body: `Ты дошла до двенадцатого письма! Целый год прошёл — и я благодарен тебе за каждый его день.
+
+Спасибо за твою любовь, терпение, юмор и за то, что ты всегда рядом. Желаю нам в новом 2028 году самого главного: чтобы мы наконец смогли быть рядом не только в переписках, но и в реальной жизни.
+
+Я тебя очень сильно люблю.`,
+        signature: "Навсегда твой",
+        linkUrl: "",
+        linkLabel: "Открыть итог года ✨"
+      }
+    ];
+
+    // Состояние приложения
+    let currentIndex = 0; // 0..11 (Январь..Декабрь)
+    let viewState = 'closed'; // 'closed' | 'open' | 'full'
+
+    // Ссылки на элементы DOM
+    const monthSelectorEl = document.getElementById('monthSelector');
+    const envelopeViewEl = document.getElementById('envelopeView');
+    const fullLetterViewEl = document.getElementById('fullLetterView');
+    const envelopeEl = document.getElementById('envelope');
+    const letterPeekEl = document.getElementById('letterPeek');
+    const monthBadgeEl = document.getElementById('monthBadge');
+    const envelopeTitleEl = document.getElementById('envelopeTitle');
+    const peekGreetingEl = document.getElementById('peekGreeting');
+    const peekExcerptEl = document.getElementById('peekExcerpt');
+    const envelopeHintEl = document.getElementById('envelopeHint');
+    const lockNoticeEl = document.getElementById('lockNotice');
+
+    const fullMonthLabelEl = document.getElementById('fullMonthLabel');
+    const fullGreetingEl = document.getElementById('fullGreeting');
+    const fullBodyEl = document.getElementById('fullBody');
+    const fullSignatureEl = document.getElementById('fullSignature');
+    const customLinkBtnEl = document.getElementById('customLinkBtn');
+    const closeLetterBtnEl = document.getElementById('closeLetterBtn');
+    const prevMonthBtnEl = document.getElementById('prevMonthBtn');
+    const nextMonthBtnEl = document.getElementById('nextMonthBtn');
+
+    /**
+     * Проверяет, заблокировано ли письмо по дате
+     */
+    function isLetterLocked(letter) {
+      if (!ENABLE_DATE_LOCK) return false;
+      const now = new Date();
+      const todayStr = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
+      return todayStr < letter.openDate;
+    }
+
+    /**
+     * Форматирует дату YYYY-MM-DD в понятный русский вид
+     */
+    function formatDateRu(dateStr) {
+      const [y, m, d] = dateStr.split('-');
+      const months = ['января', 'февраля', 'марта', 'апреля', 'мая', 'июня', 'июля', 'августа', 'сентября', 'октября', 'ноября', 'декабря'];
+      return `${Number(d)} ${months[Number(m) - 1]} ${y}`;
+    }
+
+    /**
+     * Рисует верхнюю полоску с кнопками месяцев 1–12
+     */
+    function renderMonthStrip() {
+      monthSelectorEl.innerHTML = '';
+      letters.forEach((letter, idx) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        const isActive = idx === currentIndex;
+        const locked = isLetterLocked(letter);
+        btn.textContent = locked ? `${letter.monthShort} 🔒` : letter.monthShort;
+        btn.className = [
+          'px-3 py-1.5 rounded-full text-xs font-semibold transition cursor-pointer',
+          isActive
+            ? 'bg-[#8e443d] text-[#fffdfb] shadow-sm'
+            : 'bg-[#fffdfb]/55 text-[#5a2621] hover:bg-[#fffdfb]/85'
+        ].join(' ');
+        btn.addEventListener('click', () => {
+          selectMonth(idx);
+        });
+        monthSelectorEl.appendChild(btn);
+      });
+    }
+
+    /**
+     * Обновляет содержимое экрана под выбранный месяц и состояние
+     */
+    function render() {
+      const letter = letters[currentIndex];
+      const locked = isLetterLocked(letter);
+
+      renderMonthStrip();
+
+      // Обновляем данные конверта
+      monthBadgeEl.textContent = letter.monthLabel;
+      envelopeTitleEl.textContent = letter.title;
+      peekGreetingEl.textContent = letter.greeting;
+      peekExcerptEl.textContent = letter.body.replace(/\n+/g, ' ');
+
+      // Обновляем данные полного письма
+      fullMonthLabelEl.textContent = letter.monthLabel;
+      fullGreetingEl.textContent = letter.greeting;
+      fullBodyEl.textContent = letter.body;
+      fullSignatureEl.textContent = letter.signature;
+
+      // Кнопка дополнительной ссылки (песня, видео и т. д.)
+      if (letter.linkUrl && letter.linkUrl.trim() !== '') {
+        customLinkBtnEl.href = letter.linkUrl;
+        customLinkBtnEl.textContent = letter.linkLabel || 'Открыть сюрприз ✨';
+        customLinkBtnEl.classList.remove('hidden');
+      } else {
+        customLinkBtnEl.classList.add('hidden');
+      }
+
+      // Навигация предыдущий / следующий месяц
+      prevMonthBtnEl.disabled = currentIndex === 0;
+      nextMonthBtnEl.disabled = currentIndex === letters.length - 1;
+      if (currentIndex < letters.length - 1) {
+        nextMonthBtnEl.textContent = `${letters[currentIndex + 1].monthLabel} →`;
+      } else {
+        nextMonthBtnEl.textContent = 'Это последнее письмо года';
+      }
+
+      // Переключение между состояниями
+      if (locked) {
+        viewState = 'closed';
+        envelopeEl.classList.remove('is-open');
+        envelopeViewEl.classList.remove('hidden');
+        fullLetterViewEl.classList.add('hidden');
+        envelopeHintEl.textContent = 'Этот конверт ещё ждёт своего дня';
+        lockNoticeEl.textContent = `Откроется ${formatDateRu(letter.openDate)}`;
+        lockNoticeEl.classList.remove('hidden');
+        return;
+      } else {
+        lockNoticeEl.classList.add('hidden');
+      }
+
+      if (viewState === 'closed') {
+        envelopeEl.classList.remove('is-open');
+        envelopeViewEl.classList.remove('hidden');
+        fullLetterViewEl.classList.add('hidden');
+        envelopeHintEl.textContent = '(нажми на конверт, чтобы открыть)';
+      } else if (viewState === 'open') {
+        envelopeEl.classList.add('is-open');
+        envelopeViewEl.classList.remove('hidden');
+        fullLetterViewEl.classList.add('hidden');
+        envelopeHintEl.textContent = '(нажми на письмо, чтобы прочитать)';
+      } else if (viewState === 'full') {
+        envelopeViewEl.classList.add('hidden');
+        fullLetterViewEl.classList.remove('hidden');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+    }
+
+    /**
+     * Выбор месяца по индексу
+     */
+    function selectMonth(index) {
+      if (index < 0 || index >= letters.length) return;
+      currentIndex = index;
+      viewState = 'closed';
+      render();
+    }
+
+    // Клик по конверту
+    envelopeEl.addEventListener('click', (e) => {
+      const letter = letters[currentIndex];
+      if (isLetterLocked(letter)) return;
+
+      if (viewState === 'closed') {
+        viewState = 'open';
+        render();
+      } else if (viewState === 'open' && !letterPeekEl.contains(e.target)) {
+        // Если кликнуть по самому конверту, когда он уже открыт — тоже раскрываем письмо
+        viewState = 'full';
+        render();
+      }
+    });
+
+    // Клик по выглядывающему письму
+    letterPeekEl.addEventListener('click', (e) => {
+      if (viewState === 'open') {
+        e.stopPropagation();
+        viewState = 'full';
+        render();
+      }
+    });
+
+    // Клавиатурная доступность
+    envelopeEl.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        envelopeEl.click();
+      }
+    });
+
+    // Кнопка "Закрыть конверт"
+    closeLetterBtnEl.addEventListener('click', () => {
+      viewState = 'closed';
+      render();
+    });
+
+    // Кнопки переключения месяцев внутри письма
+    prevMonthBtnEl.addEventListener('click', () => {
+      selectMonth(currentIndex - 1);
+    });
+
+    nextMonthBtnEl.addEventListener('click', () => {
+      selectMonth(currentIndex + 1);
+    });
+
+    // Первый рендер при загрузке
+    render();
+  </script>
+</body>
+</html>
