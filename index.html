@@ -27,7 +27,6 @@
       --btn-hover: rgba(255, 255, 255, 0.22);
     }
 
-    /* Сезонные палитры */
     body.winter {
       --bg-color: #0d1b2a;
       --bg-accent: #1b263b;
@@ -84,11 +83,7 @@
       --accent-text: #f3e4d3;
     }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
 
     body {
       min-height: 100vh;
@@ -98,30 +93,13 @@
       display: flex;
       flex-direction: column;
       align-items: center;
-      justify-content: flex-start;
       padding: 28px 16px 48px;
       transition: background 0.6s ease, color 0.4s ease;
     }
 
-    header {
-      text-align: center;
-      margin-bottom: 20px;
-      max-width: 720px;
-    }
-
-    header h1 {
-      font-family: "Cormorant Garamond", serif;
-      font-size: clamp(2rem, 4.5vw, 3rem);
-      font-weight: 600;
-      letter-spacing: 0.04em;
-      margin-bottom: 6px;
-    }
-
-    header p {
-      font-size: 0.92rem;
-      opacity: 0.85;
-      font-weight: 300;
-    }
+    header { text-align: center; margin-bottom: 20px; max-width: 720px; }
+    header h1 { font-family: "Cormorant Garamond", serif; font-size: clamp(2rem, 4.5vw, 3rem); font-weight: 600; margin-bottom: 6px; }
+    header p { font-size: 0.92rem; opacity: 0.85; font-weight: 300; }
 
     .season-badge {
       display: inline-block;
@@ -135,7 +113,6 @@
       border: 1px solid rgba(255, 255, 255, 0.2);
     }
 
-    /* Навигация по месяцам */
     .months-nav {
       display: flex;
       flex-wrap: wrap;
@@ -157,32 +134,11 @@
       transition: all 0.25s ease;
     }
 
-    .month-btn:hover {
-      background: var(--btn-hover);
-      transform: translateY(-1px);
-    }
+    .month-btn:hover { background: var(--btn-hover); transform: translateY(-1px); }
+    .month-btn.active { background: var(--paper-color); color: var(--ink-color); border-color: var(--paper-color); font-weight: 600; }
+    .month-btn.locked { opacity: 0.45; }
 
-    .month-btn.active {
-      background: var(--paper-color);
-      color: var(--ink-color);
-      border-color: var(--paper-color);
-      font-weight: 600;
-      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
-    }
-
-    .month-btn.locked {
-      opacity: 0.45;
-    }
-
-    /* Сцена с конвертом */
-    .stage {
-      width: 100%;
-      max-width: 680px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      margin-top: 8px;
-    }
+    .stage { width: 100%; max-width: 680px; display: flex; flex-direction: column; align-items: center; margin-top: 8px; }
 
     .envelope-wrapper {
       position: relative;
@@ -194,342 +150,92 @@
       user-select: none;
     }
 
-    .envelope-back {
-      position: absolute;
-      inset: 0;
-      background: var(--env-dark);
-      border-radius: 10px;
-      box-shadow: 0 22px 45px rgba(0, 0, 0, 0.42);
-      transition: background 0.5s ease;
-    }
+    .envelope-back { position: absolute; inset: 0; background: var(--env-dark); border-radius: 10px; box-shadow: 0 22px 45px rgba(0, 0, 0, 0.42); }
 
     .letter-preview {
       position: absolute;
-      left: 5%;
-      right: 5%;
-      bottom: 14px;
-      height: 82%;
-      background: var(--paper-color);
-      color: var(--ink-color);
-      border-radius: 6px;
-      padding: 20px 22px;
+      left: 5%; right: 5%; bottom: 14px; height: 82%;
+      background: var(--paper-color); color: var(--ink-color);
+      border-radius: 6px; padding: 20px 22px;
       box-shadow: 0 6px 20px rgba(0, 0, 0, 0.18);
       transform: translateY(0);
-      transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1), background 0.5s ease, color 0.5s ease;
-      z-index: 2;
-      overflow: hidden;
-      display: flex;
-      flex-direction: column;
-      justify-content: flex-start;
+      transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+      z-index: 2; overflow: hidden;
     }
 
-    .letter-preview h3 {
-      font-family: "Marck Script", cursive;
-      font-size: 1.7rem;
-      margin-bottom: 6px;
-      color: var(--ink-color);
-    }
+    .letter-preview h3 { font-family: "Marck Script", cursive; font-size: 1.7rem; margin-bottom: 6px; }
+    .letter-preview p { font-size: 0.85rem; line-height: 1.5; color: var(--muted-ink); }
 
-    .letter-preview p {
-      font-size: 0.85rem;
-      line-height: 1.5;
-      color: var(--muted-ink);
-    }
+    .envelope-front { position: absolute; inset: 0; z-index: 3; pointer-events: none; border-radius: 10px; overflow: hidden; }
+    .flap-left { position: absolute; inset: 0; background: var(--env-color); clip-path: polygon(0 0, 52% 52%, 0 100%); }
+    .flap-right { position: absolute; inset: 0; background: var(--env-color); clip-path: polygon(100% 0, 48% 52%, 100% 100%); filter: brightness(0.95); }
+    .flap-bottom { position: absolute; inset: 0; background: var(--env-flap); clip-path: polygon(0 100%, 50% 48%, 100% 100%); }
 
-    .envelope-front {
-      position: absolute;
-      inset: 0;
-      z-index: 3;
-      pointer-events: none;
-      border-radius: 10px;
-      overflow: hidden;
-    }
-
-    .envelope-front::before,
-    .envelope-front::after {
-      content: "";
-      position: absolute;
-      bottom: 0;
-      width: 0;
-      height: 0;
-    }
-
-    /* Левая и правая створки */
-    .flap-left {
-      position: absolute;
-      inset: 0;
-      background: var(--env-color);
-      clip-path: polygon(0 0, 52% 52%, 0 100%);
-      transition: background 0.5s ease;
-    }
-
-    .flap-right {
-      position: absolute;
-      inset: 0;
-      background: var(--env-color);
-      clip-path: polygon(100% 0, 48% 52%, 100% 100%);
-      filter: brightness(0.95);
-      transition: background 0.5s ease;
-    }
-
-    .flap-bottom {
-      position: absolute;
-      inset: 0;
-      background: var(--env-flap);
-      clip-path: polygon(0 100%, 50% 48%, 100% 100%);
-      transition: background 0.5s ease;
-    }
-
-    /* Верхний клапан */
     .flap-top {
-      position: absolute;
-      top: 0;
-      left: 0;
-      right: 0;
-      height: 58%;
-      background: var(--env-flap);
-      clip-path: polygon(0 0, 100% 0, 50% 100%);
-      transform-origin: top center;
-      transform: rotateX(0deg);
-      transition: transform 0.6s ease, background 0.5s ease;
-      z-index: 4;
-      border-top-left-radius: 10px;
-      border-top-right-radius: 10px;
+      position: absolute; top: 0; left: 0; right: 0; height: 58%;
+      background: var(--env-flap); clip-path: polygon(0 0, 100% 0, 50% 100%);
+      transform-origin: top center; transform: rotateX(0deg);
+      transition: transform 0.6s ease; z-index: 4;
+      border-top-left-radius: 10px; border-top-right-radius: 10px;
     }
 
-    /* Сургучная печать */
     .wax-seal {
-      position: absolute;
-      left: 50%;
-      top: 52%;
-      transform: translate(-50%, -50%);
-      width: 62px;
-      height: 62px;
-      border-radius: 50%;
+      position: absolute; left: 50%; top: 52%; transform: translate(-50%, -50%);
+      width: 62px; height: 62px; border-radius: 50%;
       background: radial-gradient(circle at 30% 30%, var(--seal-highlight), var(--seal-color));
-      box-shadow: 0 5px 14px rgba(0, 0, 0, 0.45), inset 0 2px 5px rgba(255, 255, 255, 0.25);
-      z-index: 5;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-family: "Cormorant Garamond", serif;
-      font-size: 1.5rem;
-      font-weight: 700;
-      color: #fff;
-      transition: opacity 0.35s ease, transform 0.35s ease, background 0.5s ease;
+      box-shadow: 0 5px 14px rgba(0, 0, 0, 0.45);
+      z-index: 5; display: flex; align-items: center; justify-content: center;
+      font-family: "Cormorant Garamond", serif; font-size: 1.5rem; font-weight: 700; color: #fff;
+      transition: opacity 0.35s ease, transform 0.35s ease;
     }
 
-    .envelope-wrapper.open .flap-top {
-      transform: rotateX(180deg);
-      z-index: 1;
-    }
+    .envelope-wrapper.open .flap-top { transform: rotateX(180deg); z-index: 1; }
+    .envelope-wrapper.open .wax-seal { opacity: 0; transform: translate(-50%, -50%) scale(0.75); pointer-events: none; }
+    .envelope-wrapper.open .letter-preview { transform: translateY(-64px); }
 
-    .envelope-wrapper.open .wax-seal {
-      opacity: 0;
-      transform: translate(-50%, -50%) scale(0.75);
-      pointer-events: none;
-    }
-
-    .envelope-wrapper.open .letter-preview {
-      transform: translateY(-64px);
-    }
-
-    .hint-text {
-      font-size: 0.88rem;
-      opacity: 0.85;
-      margin-bottom: 18px;
-      text-align: center;
-      min-height: 22px;
-    }
+    .hint-text { font-size: 0.88rem; opacity: 0.85; margin-bottom: 18px; text-align: center; min-height: 22px; }
 
     .open-full-btn {
-      display: none;
-      padding: 10px 24px;
-      border-radius: 999px;
-      border: none;
-      background: var(--paper-color);
-      color: var(--ink-color);
-      font-family: inherit;
-      font-weight: 600;
-      font-size: 0.9rem;
-      cursor: pointer;
-      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
-      transition: transform 0.2s ease;
-      margin-bottom: 24px;
+      display: none; padding: 10px 24px; border-radius: 999px; border: none;
+      background: var(--paper-color); color: var(--ink-color); font-family: inherit;
+      font-weight: 600; font-size: 0.9rem; cursor: pointer; margin-bottom: 24px;
     }
+    .open-full-btn.visible { display: inline-block; }
 
-    .open-full-btn:hover {
-      transform: translateY(-2px);
-    }
-
-    .open-full-btn.visible {
-      display: inline-block;
-    }
-
-    /* Кнопки перехода Назад / Следующий месяц */
-    .controls {
-      display: flex;
-      gap: 14px;
-      margin-top: 8px;
-      flex-wrap: wrap;
-      justify-content: center;
-    }
-
+    .controls { display: flex; gap: 14px; margin-top: 8px; flex-wrap: wrap; justify-content: center; }
     .nav-btn {
-      padding: 9px 20px;
-      border-radius: 999px;
-      border: 1px solid rgba(255, 255, 255, 0.25);
-      background: var(--btn-bg);
-      color: var(--accent-text);
-      font-family: inherit;
-      font-size: 0.88rem;
-      cursor: pointer;
-      transition: all 0.2s ease;
+      padding: 9px 20px; border-radius: 999px; border: 1px solid rgba(255, 255, 255, 0.25);
+      background: var(--btn-bg); color: var(--accent-text); font-family: inherit; font-size: 0.88rem; cursor: pointer;
     }
+    .nav-btn:disabled { opacity: 0.35; cursor: not-allowed; }
 
-    .nav-btn:hover:not(:disabled) {
-      background: var(--btn-hover);
-    }
-
-    .nav-btn:disabled {
-      opacity: 0.35;
-      cursor: not-allowed;
-    }
-
-    /* Модальное окно полного письма */
     .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(0, 0, 0, 0.68);
-      backdrop-filter: blur(5px);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 20px;
-      z-index: 100;
+      position: fixed; inset: 0; background: rgba(0, 0, 0, 0.68); backdrop-filter: blur(5px);
+      display: none; align-items: center; justify-content: center; padding: 20px; z-index: 100;
     }
-
-    .modal-backdrop.active {
-      display: flex;
-    }
+    .modal-backdrop.active { display: flex; }
 
     .letter-modal {
-      width: min(95vw, 660px);
-      max-height: 88vh;
-      overflow-y: auto;
-      background: var(--paper-color);
-      color: var(--ink-color);
-      border-radius: 14px;
-      padding: 36px 32px 28px;
-      position: relative;
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
-      border-top: 6px solid var(--env-color);
+      width: min(95vw, 660px); max-height: 88vh; overflow-y: auto;
+      background: var(--paper-color); color: var(--ink-color); border-radius: 14px;
+      padding: 36px 32px 28px; position: relative; border-top: 6px solid var(--env-color);
     }
 
-    .close-modal {
-      position: absolute;
-      top: 14px;
-      right: 16px;
-      border: none;
-      background: transparent;
-      color: var(--muted-ink);
-      font-size: 1.7rem;
-      line-height: 1;
-      cursor: pointer;
-    }
+    .close-modal { position: absolute; top: 14px; right: 16px; border: none; background: transparent; color: var(--muted-ink); font-size: 1.7rem; cursor: pointer; }
+    .modal-month { font-size: 0.8rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted-ink); margin-bottom: 6px; }
+    .modal-greeting { font-family: "Marck Script", cursive; font-size: 2.2rem; margin-bottom: 18px; }
+    .modal-body { font-size: 1rem; line-height: 1.75; white-space: pre-line; margin-bottom: 22px; }
+    .modal-link { display: inline-block; margin-bottom: 20px; padding: 9px 18px; border-radius: 8px; background: var(--env-color); color: #fff; text-decoration: none; font-size: 0.88rem; }
+    body.summer .modal-link { color: #2b2100; font-weight: 600; }
+    .modal-signature { font-family: "Marck Script", cursive; font-size: 1.6rem; text-align: right; margin-bottom: 24px; }
 
-    .letter-modal .modal-month {
-      font-size: 0.8rem;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      color: var(--muted-ink);
-      margin-bottom: 6px;
-    }
+    .modal-footer { display: flex; justify-content: space-between; align-items: center; border-top: 1px solid rgba(0, 0, 0, 0.1); padding-top: 16px; gap: 10px; flex-wrap: wrap; }
+    .modal-nav-btn { padding: 8px 18px; border-radius: 999px; border: 1px solid var(--env-color); background: transparent; color: var(--ink-color); font-family: inherit; font-size: 0.85rem; cursor: pointer; }
+    .modal-nav-btn.primary { background: var(--env-color); color: #fff; }
+    body.summer .modal-nav-btn.primary { color: #2b2100; font-weight: 600; }
 
-    .letter-modal .modal-greeting {
-      font-family: "Marck Script", cursive;
-      font-size: 2.2rem;
-      margin-bottom: 18px;
-      color: var(--ink-color);
-    }
-
-    .letter-modal .modal-body {
-      font-size: 1rem;
-      line-height: 1.75;
-      white-space: pre-line;
-      margin-bottom: 22px;
-    }
-
-    .letter-modal .modal-link {
-      display: inline-block;
-      margin-bottom: 20px;
-      padding: 9px 18px;
-      border-radius: 8px;
-      background: var(--env-color);
-      color: #fff;
-      text-decoration: none;
-      font-size: 0.88rem;
-      font-weight: 500;
-    }
-
-    body.summer .letter-modal .modal-link {
-      color: #2b2100;
-      font-weight: 600;
-    }
-
-    .letter-modal .modal-signature {
-      font-family: "Marck Script", cursive;
-      font-size: 1.6rem;
-      text-align: right;
-      margin-bottom: 24px;
-    }
-
-    .modal-footer {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      border-top: 1px solid rgba(0, 0, 0, 0.1);
-      padding-top: 16px;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
-
-    .modal-nav-btn {
-      padding: 8px 18px;
-      border-radius: 999px;
-      border: 1px solid var(--env-color);
-      background: transparent;
-      color: var(--ink-color);
-      font-family: inherit;
-      font-size: 0.85rem;
-      font-weight: 500;
-      cursor: pointer;
-    }
-
-    .modal-nav-btn.primary {
-      background: var(--env-color);
-      color: #fff;
-    }
-
-    body.summer .modal-nav-btn.primary {
-      color: #2b2100;
-      font-weight: 600;
-    }
-
-    .locked-notice {
-      display: none;
-      margin: 24px 0;
-      padding: 18px 24px;
-      border-radius: 12px;
-      background: rgba(255, 255, 255, 0.1);
-      border: 1px solid rgba(255, 255, 255, 0.2);
-      text-align: center;
-      max-width: 440px;
-    }
-
-    .locked-notice.visible {
-      display: block;
-    }
+    .locked-notice { display: none; margin: 24px 0; padding: 18px 24px; border-radius: 12px; background: rgba(255, 255, 255, 0.1); border: 1px solid rgba(255, 255, 255, 0.2); text-align: center; max-width: 440px; }
+    .locked-notice.visible { display: block; }
   </style>
 </head>
 <body class="winter">
@@ -542,24 +248,19 @@
   <nav class="months-nav" id="monthsNav"></nav>
 
   <main class="stage">
-    <div class="locked-notice" id="lockedNotice">
-      Этот конверт откроется 1-го числа выбранного месяца.
-    </div>
+    <div class="locked-notice" id="lockedNotice"></div>
 
     <div class="envelope-wrapper" id="envelopeWrapper" title="Нажми, чтобы открыть конверт">
       <div class="envelope-back"></div>
-
       <div class="letter-preview" id="letterPreview">
         <h3 id="previewGreeting">Моя любимая,</h3>
         <p id="previewExcerpt">Нажми «Читать письмо полностью», чтобы открыть это письмо...</p>
       </div>
-
       <div class="envelope-front">
         <div class="flap-left"></div>
         <div class="flap-right"></div>
         <div class="flap-bottom"></div>
       </div>
-
       <div class="flap-top"></div>
       <div class="wax-seal" id="waxSeal">♥</div>
     </div>
@@ -579,11 +280,8 @@
       <div class="modal-month" id="modalMonth">Январь 2027</div>
       <h2 class="modal-greeting" id="modalGreeting">Моя любимая,</h2>
       <div class="modal-body" id="modalBody"></div>
-      <a class="modal-link" id="modalLink" href="#" target="_blank" rel="noopener noreferrer" style="display: none;">
-        Открыть сюрприз к этому месяцу →
-      </a>
-      <div class="modal-signature" id="modalSignature">Твой, навсегда ♥</div>
-
+      <a class="modal-link" id="modalLink" href="#" target="_blank" rel="noopener noreferrer" style="display: none;">Открыть сюрприз →</a>
+      <div class="modal-signature" id="modalSignature">Твой ♥</div>
       <div class="modal-footer">
         <button class="modal-nav-btn" id="modalPrevBtn">← Предыдущий</button>
         <button class="modal-nav-btn primary" id="modalNextBtn">Следующий месяц →</button>
@@ -592,7 +290,6 @@
   </div>
 
   <script>
-    // Поставь true, если хочешь, чтобы будущие месяцы открывались строго 1-го числа
     const ENABLE_DATE_LOCK = false;
 
     const seasonLabels = {
@@ -604,156 +301,76 @@
 
     const letters = [
       {
-        month: "Январь",
-        short: "Янв",
-        year: 2027,
-        season: "winter",
-        seal: "❄",
+        month: "Январь", short: "Янв", year: 2027, season: "winter", seal: "❄",
         greeting: "Моя любимая,",
-        body: "С Новым 2027 годом! Спасибо тебе за 2026-й — за то, что мы познакомились, и ты стала самой лучшей его частью.
-
-Пусть это будет твоим первым из двенадцати писем. Обещаю в этом году быть рядом в твоих целях, радостях и даже самых загруженных днях.",
-        signature: "Твой ♥",
-        linkText: "",
-        linkUrl: ""
+        body: "С Новым 2027 годом! Спасибо тебе за 2026-й — за то, что мы познакомились, и ты стала самой лучшей его частью.\n\nПусть это будет твоим первым из двенадцати писем. Обещаю в этом году быть рядом в твоих целях, радостях и даже самых загруженных днях.",
+        signature: "Твой ♥", linkText: "", linkUrl: ""
       },
       {
-        month: "Февраль",
-        short: "Фев",
-        year: 2027,
-        season: "winter",
-        seal: "♥",
+        month: "Февраль", short: "Фев", year: 2027, season: "winter", seal: "♥",
         greeting: "Жаным,",
-        body: "В феврале просто хочу напомнить, за что я тебя так сильно ценю: за твою искренность, за то, как ты поддерживаешь, и за то, как с тобой легко быть собой даже на расстоянии.
-
-(Сюда можешь дописать 5–7 своих личных мелочей, которые тебе в ней нравятся.)",
-        signature: "Всегда твой ♥",
-        linkText: "",
-        linkUrl: ""
+        body: "В феврале просто хочу напомнить, за что я тебя так сильно ценю: за твою искренность, за то, как ты поддерживаешь, и за то, как с тобой легко быть собой даже на расстоянии.",
+        signature: "Всегда твой ♥", linkText: "", linkUrl: ""
       },
       {
-        month: "Март",
-        short: "Мар",
-        year: 2027,
-        season: "spring",
-        seal: "❀",
+        month: "Март", short: "Мар", year: 2027, season: "spring", seal: "❀",
         greeting: "С весной, родная,",
-        body: "Пусть этой весной в твоей жизни будет больше тепла, лёгкости и поводов улыбаться. Я собрал здесь пару мыслей и треков, которые ассоциируются у меня с тобой.
-
-(Вставь ниже ссылку на песню или плейлист для неё.)",
-        signature: "Обнимаю крепко",
-        linkText: "",
-        linkUrl: ""
+        body: "Пусть этой весной в твоей жизни будет больше тепла, лёгкости и поводов улыбаться. Я собрал здесь пару мыслей и треков, которые ассоциируются у меня с тобой.",
+        signature: "Обнимаю крепко", linkText: "", linkUrl: ""
       },
       {
-        month: "Апрель",
-        short: "Апр",
-        year: 2027,
-        season: "spring",
-        seal: "✿",
+        month: "Апрель", short: "Апр", year: 2027, season: "spring", seal: "✿",
         greeting: "Привет, моё счастье,",
         body: "Этот конверт — про наши внутренние мемы и самые смешные моменты. Даже если мы далеко друг от друга, твои сообщения и звонки стабильно делают мой день лучше.",
-        signature: "С любовью",
-        linkText: "",
-        linkUrl: ""
+        signature: "С любовью", linkText: "", linkUrl: ""
       },
       {
-        month: "Май",
-        short: "Май",
-        year: 2027,
-        season: "spring",
-        seal: "✦",
+        month: "Май", short: "Май", year: 2027, season: "spring", seal: "✦",
         greeting: "Моя хорошая,",
         body: "В мае хочется мечтать о том дне, когда мы наконец увидимся вживую. Напиши мне, что первое мы сделаем при встрече — я точно запомню и устрою это.",
-        signature: "Жду нашей встречи",
-        linkText: "",
-        linkUrl: ""
+        signature: "Жду нашей встречи", linkText: "", linkUrl: ""
       },
       {
-        month: "Июнь",
-        short: "Июн",
-        year: 2027,
-        season: "summer",
-        seal: "☀",
+        month: "Июнь", short: "Июн", year: 2027, season: "summer", seal: "☀",
         greeting: "С летом тебя, солнышко,",
         body: "Считай это письмо официальным купоном на идеальное онлайн-свидание: в этот вечер ты выбираешь фильм, игру или тему для разговора, а я полностью в твоём распоряжении.",
-        signature: "Твой личный кинотеатр",
-        linkText: "",
-        linkUrl: ""
+        signature: "Твой личный кинотеатр", linkText: "", linkUrl: ""
       },
       {
-        month: "Июль",
-        short: "Июл",
-        year: 2027,
-        season: "summer",
-        seal: "★",
+        month: "Июль", short: "Июл", year: 2027, season: "summer", seal: "★",
         greeting: "Моя сильная и умная,",
         body: "Половина года позади, и я просто хочу напомнить: я тобой очень горжусь. Если вдруг устанешь или начнёшь сомневаться в себе — просто перечитай это письмо.",
-        signature: "Всегда на твоей стороне",
-        linkText: "",
-        linkUrl: ""
+        signature: "Всегда на твоей стороне", linkText: "", linkUrl: ""
       },
       {
-        month: "Август",
-        short: "Авг",
-        year: 2027,
-        season: "summer",
-        seal: "☼",
+        month: "Август", short: "Авг", year: 2027, season: "summer", seal: "☼",
         greeting: "Моя любимая,",
-        body: "Мини-вопрос августа: 1) Какое наше воспоминание из этого года твоё самое любимое? 2) Какой фильм нам точно надо посмотреть до конца лета?
-
-Пришли ответы мне в ЛС, как только дочитаешь.",
-        signature: "Жду твой ответ",
-        linkText: "",
-        linkUrl: ""
+        body: "Мини-вопрос августа: 1) Какое наше воспоминание из этого года твоё самое любимое? 2) Какой фильм нам точно надо посмотреть до конца лета?\n\nПришли ответы мне в ЛС, как только дочитаешь.",
+        signature: "Жду твой ответ", linkText: "", linkUrl: ""
       },
       {
-        month: "Сентябрь",
-        short: "Сен",
-        year: 2027,
-        season: "autumn",
-        seal: "❧",
+        month: "Сентябрь", short: "Сен", year: 2027, season: "autumn", seal: "❧",
         greeting: "С началом осени, жаным,",
         body: "Пусть эта осень будет для тебя уютной, спокойной и доброй. Не забывай отдыхать, тепло одеваться и знать, что я рядом и всегда выслушаю.",
-        signature: "Твой тёплый человек",
-        linkText: "",
-        linkUrl: ""
+        signature: "Твой тёплый человек", linkText: "", linkUrl: ""
       },
       {
-        month: "Октябрь",
-        short: "Окт",
-        year: 2027,
-        season: "autumn",
-        seal: "☕",
+        month: "Октябрь", short: "Окт", year: 2027, season: "autumn", seal: "☕",
         greeting: "Моя родная,",
         body: "Расстояние — штука непростая, но ты для меня ближе очень многих людей. Спасибо, что выбираешь меня каждый день, даже через экран.",
-        signature: "Люблю тебя",
-        linkText: "",
-        linkUrl: ""
+        signature: "Люблю тебя", linkText: "", linkUrl: ""
       },
       {
-        month: "Ноябрь",
-        short: "Ноя",
-        year: 2027,
-        season: "autumn",
-        seal: "♥",
+        month: "Ноябрь", short: "Ноя", year: 2027, season: "autumn", seal: "♥",
         greeting: "Привет, любимая,",
         body: "Ноябрь — время немного замедлиться и поблагодарить за всё хорошее. Спасибо за твои фото, голосовые, смех и поддержку в этом году.",
-        signature: "Всегда рядом",
-        linkText: "",
-        linkUrl: ""
+        signature: "Всегда рядом", linkText: "", linkUrl: ""
       },
       {
-        month: "Декабрь",
-        short: "Дек",
-        year: 2027,
-        season: "winter",
-        seal: "❄",
+        month: "Декабрь", short: "Дек", year: 2027, season: "winter", seal: "❄",
         greeting: "Моя любимая,",
         body: "Вот ты и открыла последнее, двенадцатое письмо 2027 года. Спасибо, что прошла этот год вместе со мной. Пусть следующий будет для нас ещё ближе, теплее и счастливее.",
-        signature: "С любовью, в наш 2028 ♥",
-        linkText: "",
-        linkUrl: ""
+        signature: "С любовью, в наш 2028 ♥", linkText: "", linkUrl: ""
       }
     ];
 
@@ -848,7 +465,7 @@
 
       if (letter.linkUrl) {
         modalLink.href = letter.linkUrl;
-        modalLink.textContent = letter.linkText || "Открыть сюрприз к этому месяцу →";
+        modalLink.textContent = letter.linkText || "Открыть сюрприз →";
         modalLink.style.display = "inline-block";
       } else {
         modalLink.style.display = "none";
@@ -859,9 +476,7 @@
       modalBackdrop.classList.add("active");
     }
 
-    function closeModalWindow() {
-      modalBackdrop.classList.remove("active");
-    }
+    function closeModalWindow() { modalBackdrop.classList.remove("active"); }
 
     envelopeWrapper.addEventListener("click", () => {
       if (isMonthLocked(currentIndex)) return;
@@ -877,36 +492,7 @@
 
     openFullBtn.addEventListener("click", openModal);
     closeModal.addEventListener("click", closeModalWindow);
-    modalBackdrop.addEventListener("click", (e) => {
-      if (e.target === modalBackdrop) closeModalWindow();
-    });
+    modalBackdrop.addEventListener("click", (e) => { if (e.target === modalBackdrop) closeModalWindow(); });
 
-    prevBtn.addEventListener("click", () => {
-      if (currentIndex > 0) selectMonth(currentIndex - 1);
-    });
-
-    nextBtn.addEventListener("click", () => {
-      if (currentIndex < letters.length - 1) selectMonth(currentIndex + 1);
-    });
-
-    modalPrevBtn.addEventListener("click", () => {
-      if (currentIndex > 0) {
-        selectMonth(currentIndex - 1);
-        if (!isMonthLocked(currentIndex)) openModal();
-        else closeModalWindow();
-      }
-    });
-
-    modalNextBtn.addEventListener("click", () => {
-      if (currentIndex < letters.length - 1) {
-        selectMonth(currentIndex + 1);
-        if (!isMonthLocked(currentIndex)) openModal();
-        else closeModalWindow();
-      }
-    });
-
-    // Старт с января 2027
-    selectMonth(0);
-  </script>
-</body>
-</html>
+    prevBtn.addEventListener("click", () => { if (currentIndex > 0) selectMonth(currentIndex - 1); });
+    nextBtn.addEventListener("click", () => { if (currentIndex < letters.length - 1) selectMonth(currentIndex +
